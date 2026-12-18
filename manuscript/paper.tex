@@ -1,0 +1,2527 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.15in,right=1.15in,top=1.05in,bottom=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{006644}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={Dale Richards-Smith},pdftitle={Quantum communication with a symmetric side channel near antidegradability}}
+\pagestyle{plain}
+\raggedbottom
+\emergencystretch=1.5em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\ssq}{Q_{\mathrm{ss}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\mathrm i}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dist}{\operatorname{dist}_{\diamond}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\AD}{\mathrm{AD}}
+\newcommand{\sld}{\mathcal I}
+\title{\Large\bfseries Quantum communication with a symmetric side channel\\ near antidegradability}
+\author{Dale Richards-Smith\\[4pt]
+\small RS9 Systems \textperiodcentered\ \href{https://rs9.com.au}{rs9.com.au}\\[-1pt]
+\small\href{mailto:lab@rs9.com.au}{\texttt{lab@rs9.com.au}}}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(\delta>0\) be the diamond distance of a qubit channel to the
+antidegradable channels. Uniformly under a fixed positive lower bound on
+the eigenvalues of its Choi matrix, the symmetric-side-assisted quantum capacity satisfies
+\(-\ln\ssq=\Theta(\delta^{-1/2})\) as \(\delta\downarrow0\).
+In one use, a side output of dimension \(O(\delta^{-1/2})\)
+achieves this logarithmic order. Positive coherent information
+alone requires the same dimension order in one use.
+Through \(c/\sqrt\delta\) unassisted uses the environment retains
+at least as much information as the receiver about any finite
+quantum reference, even for mixed joint inputs. For qubit depolarization at total
+Pauli error \(1/4-d\), we bound the lower and upper limits of
+\(-\sqrt d\ln\ssq\) between \(\pi^2\sqrt{27/1568}\) and
+\(\pi^2\sqrt{1.0012323\cdot27/1568}\). The gap between the
+constants is less than \(0.062\%\) of the lower one. At \(p=0.24999\), positive private or coherent
+information requires more than 826 unassisted uses.
+\end{abstract}
+\begin{quote}\small
+\begin{center}\textbf{Plain-English Summary}\end{center}
+How many times must we use a noisy quantum link to send one of two
+particles without losing their shared state?
+Imagine a pair whose combined state is known exactly, even though each
+two-state particle on its own looks completely random.
+In the noise model we study, with a 24.999 percent chance of error on
+each use, a 99 percent chance of passing a test for that original state
+requires a number of uses at least 168 digits long, even with a second
+link that gives the receiver and the surroundings identical information.
+This rules out every smaller scheme that uses the links side by side
+without feedback or other shared resources.
+Whether the noisy link alone can still carry quantum information
+reliably at that error level remains open.
+\end{quote}
+
+\section{Introduction}
+
+A positive capacity need not mean an appreciable rate.
+A channel is \emph{antidegradable} if its receiver output can be
+reconstructed from the complementary output by a channel.
+Write \(\AD\) for the set of these channels, \(Q\) for quantum capacity
+and \(\ssq\) for quantum capacity assisted by arbitrary finite symmetric
+side channels \cite{SSW}.
+A symmetric side channel embeds its input isometrically into the
+symmetric subspace of \(K\otimes K\) and discards one factor.
+The receiver and environment thus have identical marginal channels.
+We allow a joint encoder, parallel channel uses and a joint decoder,
+with no feedback or other shared resource. Rates are in qubits per use
+of the original channel, with no charge for the side channel.
+In particular \(Q\le\ssq\).
+
+For a channel \(\M\) let \(k(\M)\) be the least \(\dim K\) for which
+one use together with such a side channel admits positive coherent
+information. Let \(n(\M)\) be the least number of unassisted uses
+admitting positive coherent information. Use infinity when no such
+integer exists. Also write \(n_{\rm mix}(\M)\) for the least
+\(n\) with \(I(R;B^n)>I(R;E^n)\) on a joint state of a finite
+reference \(R\) and the inputs, and \(n_{\rm priv}(\M)\) when \(R\)
+must be classical. Here \(B,E\) are receiver and complementary
+outputs, respectively. Then
+\(n_{\rm mix}\le n_{\rm priv}\le n\), since for any ensemble of pure
+states the two conditional output entropies agree for each label,
+giving private information equal to the coherent information of the
+average. Write \(C_\M\) for the unnormalized Choi matrix,
+with trace equal to the input dimension.
+
+\begin{theorem}[Full-rank qubit channels]\label{thm:full}
+Fix \(\eta_0>0\). For qubit-to-qubit channels \(\M\) with
+\(C_\M\ge\eta_0 I\), write
+\(\delta=\dist(\M,\AD)=\min_{\N\in\AD}\|\M-\N\|_\diamond\).
+Uniformly as \(\delta\downarrow0\) from outside the set,
+\[
+ -\ln\ssq(\M)=\Theta(\delta^{-1/2}),\qquad
+ k(\M)=\Theta(\delta^{-1/2}),\qquad n_{\rm mix}(\M)\ge c\delta^{-1/2}.
+\]
+One use with side output dimension at most \(C/\sqrt\delta\)
+achieves coherent information at least \(\exp(-C/\sqrt\delta)\) in bits.
+The constants \(c,C>0\) depend only on \(\eta_0\).
+\end{theorem}
+
+For a precise rate comparison let \(\sigma_0=I\) and
+\(\sigma_1,\sigma_2,\sigma_3\) be the Pauli matrices. Write
+\[
+ \D_s(Z)=(1-p)Z+\frac p3\sum_{j=1}^3\sigma_jZ\sigma_j
+ =sZ+(1-s)\frac I2\Tr Z,\quad s=1-\frac{4p}3,\quad d=\frac14-p.
+\]
+We approach \(s_0=2/3\) through \(d>0\). Here \(\delta=2d\).
+The channel at \(s_0\) has a symmetric extension.
+For any antidegradable channel the normalized Choi state's overlap
+with the maximally entangled qubit state is at most \(3/4\).
+Indeed the sum of the two Bell projections sharing the input has norm
+\(3/2\), since the overlap matrix of their two orthonormal range bases
+is \(I/2\). Testing a Bell input therefore gives distance at least \(2d\).
+The Pauli coefficients give the reverse inequality at \(s_0\).
+
+\begin{theorem}[Endpoint rate]\label{thm:rate}
+Put \(s=2/3+4d/3\), \(L(d)=-\sqrt d\ln\ssq(\D_s)\) and
+\(\rho_*=1.0012323\). Then
+\begin{equation}\label{eq:bracket}
+ \pi^2\sqrt{\frac{27}{1568}}
+ \ \leq\ \liminf_{d\downarrow0}L(d)
+ \ \leq\ \limsup_{d\downarrow0}L(d)
+ \ \leq\ \pi^2\sqrt{\frac{27\rho_*}{1568}}.
+\end{equation}
+In particular, for every \(c<\pi^2\sqrt{27/1568}\) and sufficiently small
+positive \(d\),
+\(Q(\D_s)\leq\ssq(\D_s)\leq \exp(-c/\sqrt d)\).
+For each \(c>\pi^2\sqrt{27\rho_*/1568}\) and all sufficiently small
+positive \(d\), one use with side output dimension \(O_c(d^{-1/2})\)
+achieves at least \(\exp(-c/\sqrt d)\) bits.
+Moreover,
+\begin{equation}\label{eq:length}
+ \begin{aligned}
+ \liminf_{d\downarrow0}\sqrt d\,n_{\rm mix}(\D_s)
+ &\ge \frac{\pi^2}{\ln(7/3)}\sqrt{\frac{27}{1568}},\\
+ \liminf_{d\downarrow0}\sqrt d\,n_{\rm priv}(\D_s)
+ &\ge \frac{\pi^2}{\ln(3/2)}\sqrt{\frac{27}{1568}} .
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+The end constants in \eqref{eq:bracket} are about \(1.295116\) and
+\(1.295914\). We leave the existence of a limit open.
+The lower bounds in \eqref{eq:length} exceed \(1.5285\) and \(3.194\),
+respectively. The second also applies to coherent information.
+At \(p=0.24999\), Corollaries~\ref{cor:grid} and \ref{cor:sharp} give
+\[
+ 1.416\times10^{-192}<\ssq<2.01\times10^{-168},\qquad n(\D_s)\ge n_{\rm priv}(\D_s)>826.
+\]
+For arbitrary mixed references \(n_{\rm mix}(\D_s)>418\). Transmitting
+one qubit with entanglement fidelity at least \(0.99\) takes more than
+\(4.47\times10^{167}\) uses even with symmetric assistance.
+
+\begin{theorem}[Depolarization in fixed dimension]\label{thm:qudit}
+For fixed \(m\ge2\) put
+\(\mathcal P_q(X)=(1-q)X+qI_m\Tr X/m\) and \(q_*=m/[2(m+1)]\).
+For some \(c,C>0\) depending only on \(m\) and all sufficiently small \(\varepsilon>0\),
+\[
+ \exp(-C/\sqrt\varepsilon)
+ \le \ssq(\mathcal P_{q_*-\varepsilon/2})
+ \le \sup_{\|\M-\mathcal P_{q_*}\|_\diamond\le\varepsilon}
+           \ssq(\M)
+ \le \exp(-c/\sqrt\varepsilon) .
+\]
+Throughout the ball \(n_{\rm mix}(\M)\ge c/\sqrt\varepsilon\).
+The lower rate uses side output dimension \(O_m(\varepsilon^{-1/2})\).
+\end{theorem}
+
+\paragraph{Related work.}
+Smith, Smolin and Winter \cite{SSW} introduced the symmetric-side
+capacity and proved its single-letter formula and additivity.
+Mao and Fang \cite[Appendices B and C]{MF} give the two-reference
+form used below and a linear upper bound near the depolarizing endpoint.
+Their chord from \(p=0.24\) gives about \(1.073\times10^{-5}\)
+at \(p=0.24999\). Yu \cite{Yu} proves that \(\ssq\) vanishes
+precisely on antidegradable channels for all qubit-to-qubit channels
+\cite[Theorem~2]{Yu} and for depolarizing channels in every fixed
+dimension \cite[Theorem~5.2]{Yu}; for qubit depolarization he further
+constructs conditioning systems of dimension \(O(d^{-1/2})\)
+\cite[Proposition~6.2]{Yu} and proves an explicit lower bound
+\(\ssq(\D_s)\ge\exp(-O(d^{-1/2}\ln(1/d)))\) \cite[Theorem~6.3]{Yu},
+while using only the linear upper bound \(1-4p\) \cite[Theorem~5.1]{Yu}
+and leaving the true order near \(p=1/4\) open \cite[Remark~6.4]{Yu}.
+Here we remove the logarithmic factor from the achievable exponent
+and prove a matching-order exponential converse.
+Goel \cite[Sections 2--3 and 6]{Goel} proves
+unassisted positivity at \(p=0.22139222\), following the Gaussian
+threshold \(p<3(1-1/\sqrt2)/4\) established by Yu
+\cite[Theorem~1]{YuDepol}. Aharodni \cite{Aha}
+reports a three-use quadratic threshold above \(0.22139222157712\),
+also a lower bound for the unassisted threshold by the transfer in
+\cite{Goel,YuDepol}. Our results leave this lower bound unchanged.
+
+Iyer et al.\ \cite{Iyer} establish assisted positivity outside
+antidegradability for qubit channels and for depolarization in every
+dimension. Their Theorems~5.1 and~5.11 give qualitative divergence of
+the required side dimension and unassisted blocklength at general
+full-Kraus-rank boundary channels, while their Theorems~4.9 and~5.17
+and Example~2 give the side dimension order \(\Theta_m(\varepsilon^{-1/2})\)
+for depolarization in every fixed dimension \(m\ge2\), with necessity
+throughout the diamond ball in Theorem~\ref{thm:qudit}. In the qubit
+case this is \(\Theta(d^{-1/2})\). Their Theorem 5.11 converts a
+positive unassisted block into a one-use positive witness with side
+dimension at most \(2^{n-1}+4^{n-1}\), immediately giving
+\(n\ge\ln(1/d)/\ln16-O(1)\). For full-Kraus-rank channels with positive
+assisted capacity, their Theorem 6.1 separates positivity at finite
+dimension from attainment of the optimum. Their Lemma 4.11
+supplies the equal-information principle for full-rank qubit boundary
+channels. Their filtered qubit construction and Theorem 4.9 also
+anticipate the upper bound on dimension under a fixed Choi floor.
+Here we give uniform estimates for the boundary data and quantify
+the information achieved as the channel approaches the boundary.
+
+Mergen \cite[Theorems 1--5 and Section VI]{Mact} gives the qubit
+activation equivalences, a supporting filter, a construction by
+rational functions, logarithmically many uses of a fixed helper and
+explicit rates on part of the depolarizing line.
+We note that his moment test \cite[Eq.~(56)]{Mact} already implies
+the order of the side dimension upper bound. Indeed set \(x=2s-1\)
+in that test and use \(P=(1-x^2)[T_j(x)/x]^2\) for odd \(j\), with
+\(T_j\) the Chebyshev polynomial. On \([-1,1]\),
+\(\int P^2\gtrsim j^3\) by restricting to \(|x|\le1/(2j)\), whereas
+\(\int P^2x^2/(1-x^2)\lesssim j\) by
+\(|T_j(x)|\le\min(1,\pi j|x|/2)\).
+Thus a degree of order the inverse square root of the replacement
+margin suffices by his Theorems 3 and 4. This argument leaves the
+size of the rate undetermined.
+
+For ordinary depolarization Mergen \cite[Theorem~5]{Mside} proves
+\(\liminf_{d\downarrow0} n(\D_s)/\ln(1/d)\ge1/\ln15\)
+and gives an explicit exponentially shrinking zero neighbourhood for
+private information at each fixed length \(n\), which implies
+\(\liminf_{d\downarrow0} n_{\rm priv}(\D_s)/\ln(1/d)\ge1/\ln(12\cdot9^9)\).
+In discussion item~3 he asks whether the finite-blocklength exponent
+in his coherent-information bound can be tightened.
+Equation~\eqref{eq:length} gives power bounds for both
+quantities and for the comparison with a mixed reference.
+His shared-bias scheme \cite[Theorem 4]{Mpriv} establishes private
+positivity through \(p=0.22662194\). Its conclusion concerns
+classical secrecy.
+
+Bhalerao et al.\ \cite[Theorem 3, Sections II.2 and VI]{Bha} prove that
+the length needed to detect unassisted positivity diverges as the
+noise approaches the true threshold \(p_*=\sup\{p:Q(\D_{1-4p/3})>0\}\)
+from below. The endpoint of \eqref{eq:length} is \(1/4\).
+If \(p_*<1/4\), the coherent-information length \(n\) is infinite sufficiently
+close to this endpoint.
+
+Our estimates quantify the rate uniformly over unbounded side
+dimension and give a power lower bound on physical blocklength.
+To obtain the rate, we express the environment's
+advantage at a symmetric extension as an integral of quadratic losses.
+A small loss relative to the change in receiver information forces a
+large Fourier frequency in the logarithm of the integration variable.
+The corresponding Fourier tail is exponentially small.
+For the reverse direction a finite input selects a narrow interval
+on which the receiver has an advantage. Quantifying the cost of the
+selection is essential when the interval shrinks. One extra pole
+lets the transition vary across this interval and improves the rate
+in the exponent.
+
+\section{The loss at a symmetric cloner}\label{sec:cloner}
+
+Entropies and relative entropies in the proof use natural logarithms.
+A channel with input \(A\) has an isometric dilation \(A\to BE\).
+The coherent information is \(S(B)-S(E)\). We use the coding theorem
+\cite{Dev} and the signed information difference of \cite{SSW}
+in the form of \cite[(81)--(83)]{MF}. In a pure state on \(RAFG\), set
+\[
+ b_K(\M)=I(R;B\mid K),\quad K=F,G,\qquad
+ a=I(R;A\mid F)=I(R;A\mid G).
+\]
+Here \(I(R;B\mid K)=S(BK)+S(RK)-S(K)-S(RBK)\), and \(B\) is the output
+of \(\M\). Then
+\begin{equation}\label{eq:two}
+ 2\ln 2\,\ssq(\M)=\sup_{RAFG}\big\{ b_F(\M)+b_G(\M)-a\big\}.
+\end{equation}
+Indeed, purity and the chain rule give
+\begin{align*}
+ b_F(\M)+b_G(\M)-a
+ &=I(R;B\mid F)-I(R;E\mid F)\\
+ &=S(B\mid F)-S(E\mid F)+S(B\mid G)-S(E\mid G).
+\end{align*}
+For the upper bound, replace receiver outputs by environment outputs
+one at a time in the coherent information and average the two opposite
+orders. At site \(i\) the two conditioning systems are \(E_{<i}B_{>i}\)
+and \(B_{<i}E_{>i}\), augmented by the respective side outputs if present. In the first sum the
+\(i\)th term is \(S(B_i\mid E_{<i}B_{>i}F_{\rm side})-
+S(E_i\mid E_{<i}B_{>i}F_{\rm side})\). The second uses the complementary
+conditioning system. Purify the original input by \(R\).
+The two systems are disjoint and coexist. Symmetry of the side channel
+makes the two telescoping sums equal. This bounds the coherent
+information of every pure reference--input state by half the displayed
+supremum per use.
+
+To see the operational bound directly, start with a Bell pair of
+dimension \(l\ge2\) and encode one half. Decompose the resulting
+reference--input state into pure states. Convexity of negative
+conditional entropy and data processing through the decoder give the
+same upper bound on \(-S(R\mid L)\) for the final state \(\rho_{RL}\).
+If its Bell overlap is at least \(1-\epsilon\), \(0\le\epsilon\le1/2\),
+the binary Bell test against \(I_R/l\otimes\rho_L\) gives
+\begin{equation}\label{eq:belltest}
+ -S(R\mid L)\ \ge\ \ln l-h(\epsilon)-\epsilon\ln(l^2-1).
+\end{equation}
+Indeed the relative entropy before the test is \(\ln l-S(R\mid L)\)
+and the second state's success probability is \(1/l^2\).
+Apply data processing and monotonicity of binary entropy \(h\) on
+\([0,1/2]\). After division by the blocklength and passage to vanishing
+error this proves the upper bound, even for growing side dimension.
+
+For the reverse inequality embed \(F,G\)
+in orthogonal summands of \(K=F\oplus G\) and map
+\[
+ |f\rangle |g\rangle\longmapsto
+ (|f\rangle|g\rangle+|g\rangle|f\rangle)/\sqrt2 .
+\]
+Tracing either copy removes the cross terms. The summand entropy cancels
+in the coherent information, giving half the displayed sum.
+Code for this finite joint channel by \cite{Dev}. Tensor products of
+the chosen side isometry are again symmetric after grouping the copies.
+
+For depolarization abbreviate \(b_K(\D_s)\) to \(b_K(s)\).
+At \(s_0\), write \(D=\D_{s_0}\). A cloning isometry is
+\[
+ |\psi\rangle\longmapsto
+ \big(|\psi\rangle_B|\Phi\rangle_{B'C}+
+      |\psi\rangle_{B'}|\Phi\rangle_{BC}\big)/\sqrt3,
+ \qquad |\Phi\rangle=(|00\rangle+|11\rangle)/\sqrt2.
+\]
+The complementary channel and clone marginal are
+\[
+ \E(X)=K(X\otimes I_C)K/6,\qquad
+ K=I+2|\Phi\rangle\langle\Phi|,\qquad \Tr_C\E(X)=D(X).
+\]
+We suppress identity maps on references. In particular
+\begin{equation}\label{eq:e}
+ e=I(R;C\mid B'F)=I(R;C\mid B'G)=a-b_F(s_0)-b_G(s_0)\geq0.
+\end{equation}
+The same argument gives zero assisted capacity at \(s_0\), and hence at
+all \(0\le s\le s_0\) by further depolarization.
+
+\subsection{A variational integral}
+
+For a fixed reference take \(X=\rho_{RAF}\), \(Y=\rho_R\otimes\rho_{AF}\),
+with \(A\) ordered first. Work on the nonqubit space
+\(\supp\rho_R\otimes\supp\rho_F\). Then
+\[
+ x=\tfrac12\Tr_A X,\qquad y=\tfrac12\Tr_A Y
+\]
+have \(y>0\) and possibly singular \(x\). Also \(\supp X\subseteq\supp Y\).
+Use the Hilbert--Schmidt inner product \(\ip{H}{J}=\Tr H^\dagger J\) and
+\(\|H\|_P^2=\ip{H}{PH}\) for a positive superoperator \(P\).
+Write \(L_Z H=ZH\), \(R_Z H=HZ\). For \(t>0\) put
+\begin{align*}
+ P(Z,W)&=L_Z+tR_W,\\
+ g_t(Z,W)&=\max_H \{2\Re\ip{Z}{H}-\|H\|_{P(Z,W)}^2\}.
+\end{align*}
+The maximum ranges over all complex matrices. For states with
+\(\supp Z\subseteq\supp W\),
+\begin{equation}\label{eq:rel}
+ D_{\rm rel}(Z\Vert W)=
+ \int_0^\infty\left[g_t(Z,W)-\frac1{1+t}\right]\frac{\rd t}t.
+\end{equation}
+In eigenbases of \(Z\) on the left and \(W\) on the right, with eigenvalues
+\(\lambda,\mu\) and overlap \(c\), a maximizing entry is
+\(\lambda c/(\lambda+t\mu)\). Set it to zero if the denominator vanishes.
+A zero right eigenvalue has zero overlap with all positive left eigenvectors.
+For positive eigenvalues the integral of
+\(\lambda/(\lambda+t\mu)-1/(1+t)\) against \(\rd t/t\) is
+\(\ln(\lambda/\mu)\). Summing with weights \(\lambda|c|^2\) proves
+\eqref{eq:rel}.
+
+A trial matrix after partial trace lifts by tensoring with an identity,
+preserving both terms in the variational expression. Thus
+\begin{equation}\label{eq:loss}
+ e_t=g_t(\E X,\E Y)-g_t(DX,DY),\qquad
+ b_t=g_t(DX,DY)-g_t(2x,2y)
+\end{equation}
+are nonnegative. Their integrals against \(\rd t/t\) are \(e\) and
+\(b_F(s_0)\). Exchanging \(F,G\) gives the other instance.
+
+\section{Two tests at the clone}\label{sec:tests}
+
+Write \(X=I\otimes x+\sum_i\sigma_i\otimes X_i\) and similarly for \(Y\).
+All Pauli indices in sums below run from 1 to 3. Put \(P_0=L_x+tR_y\),
+\(P_D=P(DX,DY)\), \(P_E=P(\E X,\E Y)\), and write the unique receiver
+optimizer as
+\[
+ H=P_D^{-1}DX=I\otimes H_0+\sum_i \sigma_i\otimes J_i .
+\]
+Indeed \(DY\geq I\otimes y/3>0\). On triples \(J=(J_i)\) define
+\[
+ (C_L J)_i=\im\sum_{jk}\epsilon_{ijk} X_k J_j,\qquad
+ (C_R J)_i=-\im\sum_{jk}\epsilon_{ijk} J_j Y_k ,
+\]
+where \(\epsilon_{123}=1\) and the tensor is alternating. We use the following
+operators on triples.
+\begin{align}
+ C_t&=C_L+tC_R,\quad S=P_0+2C_t,\quad
+ L=4L_x-C_L,\quad R=4R_y-C_R,\notag\\
+ W&=L+tR=4P_0-C_t,\qquad V=L-tR.                                      \label{eq:WV}
+\end{align}
+Here left and right multiplication act componentwise. All these operators
+are self-adjoint. No commutation between \(L\) and \(R\) is required.
+
+The completely positive map \(Z\mapsto\Tr_A[(Z^\top\otimes I)X]/2\) has
+Choi matrix \(X/2\) and sends \(I,\sigma_k^\top\) to \(x,X_k\).
+The block matrix \((\im\sum_k\epsilon_{ijk}\sigma_k^\top)_{ij}\)
+equals \(I-BB^\dagger\) for the block column \(B_i=\sigma_i^\top\),
+with \(B^\dagger B=3I\). Thus \(-2L_x\leq C_L\leq L_x\).
+Taking adjoints entrywise gives the right analogue. Also
+\(X\leq 4I\otimes x\) by Pauli averaging, and similarly for \(Y\). In sum,
+\begin{equation}\label{eq:compare}
+ P_0/3\leq P_D\leq 3P_0,\qquad
+ 3P_0\leq W\leq6P_0,\qquad -W\leq S\leq W.
+\end{equation}
+The comparisons hold separately on the left and right terms. Reference
+weights such as \(P_0\) act on each qubit block when necessary.
+
+\begin{lemma}\label{lem:tests}
+For every triple \(Z\),
+\begin{align}
+ b_t&\leq 2\|J\|_W^2,\qquad \|SJ\|_{W^{-1}}^2\leq18 e_t,\label{eq:scalar}\\
+ e_t&\geq 2\Re\ip{VJ}{Z}-\ip{Z}{((7/2)W+S)Z}.\label{eq:dual}
+\end{align}
+In particular \(\|VJ\|_{W^{-1}}^2\leq (9/2)e_t\).
+\end{lemma}
+
+\begin{proof}
+Testing \(H_0\) in the marginal variational formula bounds \(b_t\)
+by \(\|H-I\otimes H_0\|^2_{P_D}\leq 6\|J\|_{P_0}^2\).
+For the other tests use the Bell basis
+\(|0\rangle=|\Phi\rangle\), \(|i\rangle=(\sigma_i\otimes I)|\Phi\rangle\)
+of \(B'C\). For a block column \(Z\) set
+\(\mathcal C(Z)_{ij}=\im\sum_k\epsilon_{ijk}Z_k\).
+Superscript \({\rm row}\) rearranges a column as a row without changing the
+entries. With \(\vec X=(X_i)\), direct multiplication gives
+\[
+ \E X=\begin{pmatrix}3x/2&\vec X^{\rm row}/2\\
+ \vec X/2&(xI_3-\mathcal C(\vec X))/6\end{pmatrix},\quad
+ \widehat H=H\otimes I_C=
+ \begin{pmatrix}H_0&J^{\rm row}\\J&H_0 I_3-\mathcal C(J)\end{pmatrix}.
+\]
+Put \(U=\E X-P_E\widehat H\). The traceless part of \(P_D H=DX\) gives
+\[
+ \vec X-\vec X H_0-tH_0\vec Y=\tfrac32P_0J-C_tJ.
+\]
+It follows from the displayed blocks that
+\[
+ 3(U_{i0}-U_{0i})_i=VJ,\qquad -6(U_{i0}+U_{0i})_i=SJ .
+\]
+For instance, the sum before multiplication by \(-6\) is
+\(\vec X-\vec X H_0-tH_0\vec Y-(5/3)P_0J+(2/3)C_tJ\).
+
+Use the perturbation \(A(Z)\) with \(i0,0i\) blocks \(3Z_i,-3Z_i\),
+respectively, and other entries zero. Let \(B(Z)\) have both such
+blocks equal to \(-6Z_i\). Their Gram operators are
+\[
+ A^\dagger P_E A=15P_0-\tfrac32 C_t=\tfrac72 W+S,\qquad
+ B^\dagger P_E B=4 A^\dagger P_E A\leq18 W.
+\]
+Indeed the left coefficient of the first is
+\(9((\E X)_{ij}+\delta_{ij}(\E X)_{00})\), and the right coefficient uses
+the transposed block indices of \(\E Y\). The gain over the lifted trial
+\(\widehat H\) from adding any \(T\) is
+\(2\Re\ip{U}{T}-\|T\|^2_{P_E}\). Taking \(A(Z)\) proves \eqref{eq:dual},
+and optimizing the bound from \(B(Z)\) gives \eqref{eq:scalar}.
+This uses no inverse of \(P_E\), which can be singular. The last assertion
+uses \((7/2)W+S\leq(9/2)W\).
+\end{proof}
+
+\subsection{Varying the receiver strength}
+
+Put \(u=\ln t\) and \(N=\int_{\R}\|J\|_W^2\,\rd u\), using \(J=J(\ee^u)\).
+For fixed matrices \(H(t)\) tends at zero to the support projection of
+\(DX\), which is \(I\otimes\Pi_{\supp x}\). At infinity \(H(t)\) tends
+to zero. Every entry is a rational function of \(t\), so \(J=O(t)\)
+at zero and \(J=O(1/t)\) at infinity. In particular \(N<\infty\).
+
+\begin{lemma}\label{lem:derivative}
+Uniformly over all finite reference dimensions, as \(d\downarrow0\),
+\begin{equation}\label{eq:firstorder}
+ b_F(s_0+4d/3)-b_F(s_0)
+ \leq \frac{56}{27}d N + O(d\sqrt{eN}+d^2 N).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the marginal optimizer \(H_*=P_0^{-1}x\), write \(H'=H-I\otimes H_*\)
+within this proof. The exact trial loss gives
+\(b_t=\|H'\|_{P_D}^2\). The objective at fixed trial is affine in
+the channel strength. Its slope at \(H\) is the difference between
+its values at \(s_0\) and zero divided by \(s_0\). Thus the derivative of
+\(g_t(\D_s X,\D_s Y)\) at \(s_0\) is
+\[
+ \frac{\|H'\|_{P_D}^2+\|H'\|_{P_0}^2}{s_0}
+ =\ip{J}{(6P_0-2C_t)J}
+ =\tfrac19\ip{J}{(14W-2S)J}.
+\]
+For the middle equality, the scalar Pauli component of \(P_D H'\)
+vanishes. In Pauli coordinates the scalar compression of \(P_D\) is
+\(P_0\) and the traceless compression is \(P_0-s_0 C_t\).
+The two cross terms cancel the two scalar squares by the scalar equation,
+and each Pauli matrix has squared norm two.
+
+For clarity, the residual of \(H\) at \(s_0+v\) is \(vP_0 H'/s_0\),
+by affinity. Completing the square shows that the remainder over the
+tangent is its squared norm in the inverse metric
+\(P(\D_{s_0+v}X,\D_{s_0+v}Y)^{-1}\). This is \(O(v^2\|J\|_W^2)\)
+for \(0\le v\le 1/12\), since the direct metric is at least \(P_0/4\)
+and \(\|H'\|_{P_0}^2\le3b_t\).
+Integrate the identities against \(\rd u\), use \eqref{eq:scalar} and
+Cauchy--Schwarz on the \(S\) term, and take \(v=4d/3\).
+\end{proof}
+
+\section{The converse exponent}\label{sec:upper}
+
+Use the unitary Fourier transform with kernel \(\exp(-\im\omega u)\).
+Define
+\[
+ F_1(u)=L^{1/2}J(\ee^u),\qquad F_2(u)=R^{1/2}\ee^{u/2}J(\ee^u),
+ \qquad B(\omega)=\|\widehat F_1(\omega)\|^2+\|\widehat F_2(\omega)\|^2 .
+\]
+Thus \(\int_{\R} B=N\). For \(\Omega\ge1\) we have the uniform estimate
+\begin{equation}\label{eq:tail}
+ \int_{|\omega|>\Omega} B(\omega)\,\rd\omega=O(\ee^{-2\pi\Omega}).
+\end{equation}
+To see this, an entry of \(H\) in eigenbases of \(DX,DY\) is zero for
+\(\lambda=0\) and otherwise equals \(c/(1+\ee^u\mu/\lambda)\).
+For the first part transform the derivative in \(u\), project to the
+traceless component and divide by \(\im\omega\) away from zero. For the
+second transform \(\ee^{u/2}H\) directly. Before projection, the magnitudes
+for \(\lambda>0\) are
+\[
+ \sqrt{\pi/2}\,\frac{|c|}{|\sinh(\pi\omega)|},\qquad
+ \sqrt{\pi/2}\sqrt{\lambda/\mu}\,\frac{|c|}{\cosh(\pi\omega)} .
+\]
+These follow from the beta integral after exponentiating the argument.
+In fact the projection to triples has squared norm at most \(9/2\)
+from the left \(DX\) weight to \(L\) and from the right \(DY\)
+weight to \(R\). For a matrix \(A+\widehat J\) with scalar part
+\(A=I\otimes A_0\) and traceless part \(\widehat J=\sum\sigma_i\otimes J_i\),
+write \(\|H\|_X^2=\Tr(H^\dagger X H)\) here and \(Z=I\otimes x\).
+Since \(\|A\|_Z=\|A\|_X\), completing a square gives
+\begin{align*}
+ \|A+\widehat J\|_{DX}^2
+ &=\tfrac13\|\widehat J\|_Z^2+\tfrac13\|A\|_X^2
+                                   +\tfrac23\|A+\widehat J\|_X^2\\
+ &\ge \tfrac13\|\widehat J\|_Z^2+\tfrac29\|\widehat J\|_X^2
+  =\tfrac29\ip{J}{(5L_x-2C_L)J}\ge\tfrac29\ip{J}{LJ}.
+\end{align*}
+Use \(C_L\le L_x\) and take adjoints for the right inequality.
+Weight the two squared
+magnitudes by \(\lambda,\mu\), respectively, and sum using
+\(\sum\lambda |c|^2=1\). This proves \eqref{eq:tail}.
+
+We will need a second bound which remains useful at arbitrarily small
+reference entropy. With \(\mathcal T_\Omega\) denoting the left side
+of \eqref{eq:tail},
+\begin{equation}\label{eq:entropy}
+ \mathcal T_\Omega\le\tau_\Omega S(R),\qquad
+ \tau_\Omega=
+ \frac{36[5+12(\Omega^2+\Omega/\pi+1/(2\pi^2))]\ee^{-2\pi\Omega}}
+ {(1-\ee^{-2\pi})^2}.
+\end{equation}
+Subtract \(I/(1+\ee^u)\) from \(H\) before projection. The projection
+kills this correction. In the two weighted transforms, after factoring
+out the hyperbolic terms and the overlap, the numerators in absolute
+value become
+\[
+ \sqrt\lambda\,|z-1|,\qquad
+ |\sqrt\lambda\, z-\sqrt\mu|,\qquad
+ z=\exp(-\im\omega\ln(\lambda/\mu)).
+\]
+For \(\lambda=0\) use \(0,\sqrt\mu\). With
+\(q=(1+4\omega^2)^{1/2}\), integrating the derivative of
+\(r^{1-2\im\omega}\) from \(1\) to \(\sqrt{\lambda/\mu}\)
+bounds the second numerator by \(q|\sqrt\lambda-\sqrt\mu|\),
+and the first by \((q+1)|\sqrt\lambda-\sqrt\mu|\). Moreover,
+\[
+ \sum |c|^2(\sqrt\lambda-\sqrt\mu)^2
+ \le D_{\rm rel}(DX\Vert DY)=I(R;BF)\le2S(R)
+\]
+by \(-2\ln r\ge2(1-r)\) at \(r=\sqrt{\mu/\lambda}\) on positive rows.
+Use \((q+1)^2+q^2\le5+12\omega^2\), the looser projection bound 9 and
+\((\pi/2)\operatorname{csch}^2(\pi\omega)\le
+2\pi\ee^{-2\pi|\omega|}/(1-\ee^{-2\pi})^2\) for \(|\omega|\ge1\).
+Integration gives \eqref{eq:entropy}.
+
+\begin{lemma}\label{lem:frequency}
+For fixed \(0<\kappa<\pi/2\) and \(\Omega\geq1\),
+\begin{equation}\label{eq:frequency}
+ 14\Omega^2 e\ \geq\ \kappa^2N-
+ O_\kappa(N/\Omega+\sqrt{eN}+\ee^{-2\pi\Omega}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose an entire function \(\phi\) real on the line, rapidly decreasing
+with all derivatives on fixed horizontal strips, with Gaussian-decaying
+inverse transform, such that
+\[
+ \phi'(v)-\phi(v)^2\geq\kappa^2\qquad (|v|\leq1).
+\]
+Indeed take \(\kappa<c<\pi/2\), extend \(c\tan(cv)\) from a neighborhood
+of \([-1,1]\) to a smooth compactly supported real function, and convolve
+with a sufficiently narrow Gaussian. The inequality follows by
+\(C^1\) approximation since the original difference is \(c^2\).
+
+Use the Fourier multiplier \(T\) with symbol
+\(\phi_-=\phi((\omega-\im/4)/\Omega)\).
+On \(\ee^{u/2}J\) the corresponding symbol for \(\ee^{u/2}TJ\) is
+\(\phi_+=\phi((\omega+\im/4)/\Omega)\), by multiplying the convolution
+kernel by \(\ee^{u/2}\). Its Gaussian decay justifies this shift for \(T\)
+and \(T^2\). Test \eqref{eq:dual} at each \(u\) with
+\(Z=\im TJ/(7\Omega)\). Plancherel and Taylor expansion on the two
+horizontal lines give
+\begin{align*}
+ 2\Re\int_{\R}\ip{VJ}{Z}\,\rd u
+ &=\frac1{14\Omega^2}\int_{\R}\phi'(\omega/\Omega)B(\omega)\,\rd\omega
+   +O_\kappa(N/\Omega^3),\\
+ \frac72\int_{\R}\|Z\|_W^2\,\rd u
+ &=\frac1{14\Omega^2}\int_{\R}\phi(\omega/\Omega)^2 B(\omega)\,\rd\omega
+   +O_\kappa(N/\Omega^3).
+\end{align*}
+The signs in the first line use \(\Re(\im\phi_-)=\phi'(\omega/\Omega)/
+(4\Omega)+O_\kappa(\Omega^{-2})\) and the opposite sign for \(\phi_+\).
+
+For the last term, write \(S=S_L+tS_R\). By \eqref{eq:compare} we can write
+\(S_L=L^{1/2}D_L L^{1/2}\) and \(S_R=R^{1/2}D_R R^{1/2}\) with
+fixed self-adjoint contractions \(D_L,D_R\) on the respective supports. In the two Fourier integrals for
+\(\ip{TJ}{S\,TJ}\), replacing \(|\phi_\pm|^2\) by
+\(\Re(\phi_\pm^2)\) costs \(O_\kappa(N/\Omega^2)\), since their difference
+is twice the squared imaginary part. This yields
+\[
+ \left|\int_{\R}\ip{Z}{SZ}\,\rd u\right|
+ \leq\frac1{49\Omega^2}
+ \left|\int_{\R}\ip{SJ}{T^2J}\,\rd u\right|+O_\kappa(N/\Omega^4)
+ =O_\kappa\left(\frac{\sqrt{eN}}{\Omega^2}+\frac{N}{\Omega^4}\right).
+\]
+The last step uses \eqref{eq:scalar} and boundedness of both multipliers.
+Now apply the inequality for \(\phi\) on the central interval and
+\eqref{eq:tail} outside it. This gives \eqref{eq:frequency}.
+\end{proof}
+
+\begin{proof}[Proof of the converse in Theorem~\ref{thm:rate}]
+Fix \(0<A<\kappa\sqrt{27/1568}\) and take \(\Omega=A/\sqrt d\).
+Consider one reference. If the difference in \eqref{eq:firstorder}
+exceeds \(e/2\), then \(N>0\), and the quadratic inequality for
+\(\sqrt{e/N}\) gives
+\[
+ e/N\leq (112/27+o(1))d
+\]
+uniformly. Since \(14 A^2(112/27)<\kappa^2\),
+\eqref{eq:frequency} forces \(N=O_{\kappa,A}(\ee^{-2\pi\Omega})\).
+Consequently in both cases
+\[
+ b_F(s)-b_F(s_0)-e/2\leq O_{\kappa,A}(d\,\ee^{-2\pi A/\sqrt d}).
+\]
+Add the bound for \(G\), apply \eqref{eq:e} and \eqref{eq:two}, and let
+\(A\) approach \((\pi/2)\sqrt{27/1568}\) from below with \(\kappa\)
+chosen first for each such \(A\). This proves the first inequality
+of \eqref{eq:bracket}.
+\end{proof}
+
+\subsection{A numerical bound without an asymptotic remainder}
+
+\begin{corollary}\label{cor:finite}
+For \(0<d\le10^{-3}\), put
+\[
+ a_d=d\big(56/27+3\sqrt d+96d\big),\qquad
+ C_\Omega=1+4(2\Omega+1)^2/\pi^2 .
+\]
+For every \(\Omega\ge1\) with \(9a_d C_\Omega<1\),
+\[
+ Q(\D_s)\le\ssq(\D_s)
+ \le \frac{18a_d}{(\ln 2)\sinh(2\pi\Omega)}
+ \left(1+\frac{C_\Omega}{1-9a_d C_\Omega}\right).
+\]
+At total error probability \(p=0.24999\), both rates are below
+\(10^{-150}\) qubits per use.
+\end{corollary}
+
+\begin{proof}
+For either reference put \(\Delta=b_F(s)-b_F(s_0)\), interchanging
+\(F,G\) as needed. Lemma~\ref{lem:derivative} gives
+\[
+ \Delta\le\frac{56}{27}dN+\frac{8\sqrt{18}}{27}d\sqrt{eN}+96d^2N.
+\]
+Indeed the inverse metric is at most \(4P_0^{-1}\), the residual is
+\(2dP_0 H'\) and \(\|H'\|_{P_0}^2\le 6\|J\|_W^2\) pointwise.
+Alternatively \(-S\le W\) gives \(\Delta\le(64/27+96d)dN\).
+Thus if \(\Delta>e/2\), then \(e\le5dN\) and
+\(\Delta\le a_d N\). We treat this case only.
+
+Write \(E_*=\int\|VJ\|_{W^{-1}}^2\,\rd u\le 9e/2\).
+Since \(R>0\), diagonalize \(R^{-1/2} L R^{-1/2}\) with eigenvalues
+\(\lambda\ge0\), and use the components \(j_\lambda\) of \(R^{1/2}J\)
+in that basis. The two families of functions
+\(\sqrt\lambda j_\lambda\) and \(\ee^{u/2}j_\lambda\)
+have total squared norm \(N\). After multiplication in each coordinate by
+\[
+ \gamma_\lambda(u)=\frac{\lambda-\ee^u}{\lambda+\ee^u}
+\]
+they have total squared norm \(E_*\), by congruence.
+Let \(T\) be the total squared Fourier norm of the two original families
+outside \([-\Omega,\Omega]\), before multiplication by \(\gamma_\lambda\).
+Then \(T\le18/\sinh(2\pi\Omega)\). Indeed the first family's constant map on
+\(J\) has Gram operator \(L\), so \eqref{eq:tail} applies unchanged.
+With the same looser bound 9, integration gives
+\(9(\coth(\pi\Omega)-\tanh(\pi\Omega))\).
+
+For a scalar function \(f\) supported in frequency on this band, we claim
+\(\|f\|_2^2\le C_\Omega\|\gamma_\lambda f\|_2^2\).
+The case \(\lambda=0\) is immediate. Otherwise translate \(u\) to set
+\(\lambda=1\). Since \(\tanh^2(u/2)\ge u^2/(4+u^2)\), it suffices to
+bound the compression of multiplication by \(4/(4+u^2)\).
+In frequency it is convolution by \(\ee^{-2|\omega|}\).
+Put \(q=\pi/(2\Omega+1)\). On the line the convolution sends
+\(\cos(q\omega)\) to \(4\cos(q\omega)/(4+q^2)\).
+Restricting to the band discards two nonnegative integrals, each of form
+\[
+ \ee^{-2b}\int_0^\infty \ee^{-2v}\cos(q(\Omega+v))\,\rd v
+ =\ee^{-2b}\frac{2\sin(q/2)-q\cos(q/2)}{4+q^2}\ge0,\qquad
+ b=\Omega\pm\omega .
+\]
+The cosine is strictly positive on the band. The weighted Schur test
+therefore bounds the compressed norm by \(4/(4+q^2)\), proving the claim.
+
+Apply this to the band projection of every coordinate and use
+\(|\gamma_\lambda|\le1\) on the remainder. Then
+\(N\le T+C_\Omega(\sqrt{E_*}+\sqrt T)^2\).
+Maximizing the resulting quadratic in \(\sqrt{E_*}\) gives
+\[
+ \Delta-e/2\le a_d N-E_*/9
+ \le a_d T\left(1+\frac{C_\Omega}{1-9a_d C_\Omega}\right).
+\]
+Sum over the two references and divide by \(2\ln 2\).
+At \(d=10^{-5}\) take \(\Omega=113/2\).
+Using \(\pi>3.14159\) and \(\sqrt d<1/316\) gives
+\(a_d<21\cdot10^{-6}\), \(C_\Omega<5300\) and
+\(9a_d C_\Omega<0.99\) using the unrounded expressions.
+Also \(\sinh(113\pi)>10^{153}\) since \(113\pi>354>153(2.305)+1\)
+and the Taylor sum through degree eight gives \(\exp(2.305)>10\).
+Substitution with \(\ln 2>2/3\) proves the stated numerical bound.
+\end{proof}
+
+In particular, for a deterministic protocol on these parallel channels
+with symmetric assistance at \(p=0.24999\), entanglement fidelity at
+least \(0.99\) for one qubit requires \(n>9\times10^{149}\) uses.
+By \eqref{eq:belltest} its final negative conditional entropy in bits
+is at least \(1-H_2(0.99)-0.01\log_2 3>0.90\), with \(H_2\) binary
+entropy in bits. The strict inequality is \(99^{99}2^{10}>3\cdot100^{100}\).
+The preceding telescoping argument bounds this quantity by \(n\ssq\).
+Corollary~\ref{cor:sharp} will strengthen both finite estimates.
+
+\section{From a transition to a finite input}\label{sec:lower}
+
+For the lower bound the marginal on \(RAF\) is classical on a binary \(R\).
+Given two equiprobable states on \(AF\), let \(\chi_{\N}=I(R;\N F)\)
+denote their Holevo information after a channel \(\N\) on \(A\), retaining
+\(F\). Purify \(RAF\) by \(G\). Equation \eqref{eq:two} and cancellation
+of \(I(R;F)\) give
+\begin{equation}\label{eq:holevo}
+ 2\ln 2\,\ssq(\D_s)\geq \chi_{\D_s}-\chi_{\E_s},
+\end{equation}
+where \(\E_s\) is the complement. This inequality also holds for any other channel and its complement, as in \cite[Lemma 3.1]{Iyer}. In this section \(X,Y,H\) are new
+matrices. Let \(J_k\) be the three \(3\times3\) matrices
+\((J_k)_{ij}=-\im\epsilon_{kij}\), and set
+\[
+ H=\begin{pmatrix}\sigma_1\\\sigma_2\\\sigma_3\end{pmatrix},
+ \qquad X=7I_6-4\sum_k J_k\otimes\sigma_k=3I_6+4HH^\dagger,\qquad
+ Y=9I_2 .
+\]
+Here \(H^\dagger H=3I_2\), \(XH=15H\), and \(HY^{-1}H^\dagger\leq X\).
+Apply each channel to the qubit entries. For \(U=\N(X)\), \(V=\N(Y)\),
+\(W=\N(H)\), define
+\[
+ F_\N(t)=\ip{W}{(L_U+tR_V)^{-1}W}.
+\]
+The rectangular matrix \(W\) maps the right block to the left block.
+The matrices \(U,V\) are positive definite for both channels near
+\(s_0\).
+
+\begin{lemma}\label{lem:spin}
+With \(g=7/8,\ b=495/32768\), uniformly in real \(u\) for small \(d>0\),
+\begin{equation}\label{eq:local}
+ F_{\D_s}(\ee^u)-F_{\E_s}(\ee^u)=g d-bu^2+O(d^2+d|u|+|u|^3).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set \(q=3/4+d\) and \(r=1/12-d/3\), so \(s=q-r\). Use the complement
+with entries \((\E_s Z)_{ij}=\sqrt{q_i q_j}\Tr(\sigma_i Z\sigma_j)\)
+for \(q_0=q\), \(q_i=r\) when \(i>0\). Then
+\begin{align*}
+ F_{\D_s}(t)&=\frac{6s^2}{7+8s+9t},\\
+ F_{\E_s}(t)&=\frac{12qr}{30r+18qt}
+   +\frac{3[72qr^2(1+t)+144r^3t]}
+   {(14q+18rt)(22r+18rt)-128qr}.
+\end{align*}
+For the receiver, \(W=sH\) and \(UH=(7+8s)H\).
+For the complement, \(V=18\diag(q,r,r,r)\).
+The matrix \(\E_s(\sigma_i)\) has scalar-to-vector entries
+\(2\sqrt{qr}\,e_i\) and vector block \(2rJ_i\).
+Thus \(We_0=2\sqrt{qr}\sum_i e_i\otimes e_i\) is a \(U\)-eigenvector
+of eigenvalue \(30r\). For each \(j>0\), on the ordered orthonormal pair
+\[
+ e_j\otimes e_0,\qquad
+ 2^{-1/2}\sum_i e_i\otimes J_i e_j ,
+\]
+the vector \(We_j\) has coordinates \((2\sqrt{qr},2\sqrt2 r)\).
+The invariant block of \(U\) has diagonal \(14q,22r\) and off-diagonal
+\(8\sqrt{2qr}\). Inverting these blocks gives the formulas.
+
+At \(d=0\) their difference is
+\[
+ -\frac{90(t-1)^2(27t+17)}
+ {(27t+5)(27t+37)(9t^2+74t+45)} .
+\]
+The \(d\)-derivatives at \(d=0,t=1\) are \(7/16\) and \(-7/16\).
+Taylor expansion gives \eqref{eq:local} near zero. Both functions
+are uniformly bounded for \(t\ge0\) at small \(d\), giving the same
+remainder estimate outside this neighborhood.
+\end{proof}
+
+\subsection{Selecting the integration variable}
+
+We develop the block entropy calculation and localization of
+\cite[Sections 4.1--4.2, Eqs.~(25), (28)--(33)]{Iyer}, the
+finite-coupling pole filter of \cite[Lemmas~2.6--2.7]{Yu},
+and the rational filter of \cite[Eqs.~(42)--(43)]{Mact}. A determinant
+ratio controls the information at finite coupling. Take any channel
+\(\M\) and its complement \(\E\), with positive definite \(X,Y\)
+on the input with spectator dimensions \(l,r\), respectively.
+Assume \(\N(X),\N(Y)>0\) for \(\N=\M,\E\). For a rectangular matrix \(J\)
+between these spaces write
+\[
+ \Phi_\N(t,J)=\ip{\N(J)}{(L_{\N(X)}+tR_{\N(Y)})^{-1}\N(J)} .
+\]
+In particular \(F_\N(t)=\Phi_\N(t,H)\) for the spin data.
+
+\begin{lemma}\label{lem:arrow}
+For \(1\le j\le n\) take \(\lambda_j>0\), real \(l_j,r_j\) and
+\(H_jY^{-1}H_j^\dagger\le X\). Put
+\[
+ P=\sum_j l_j^2/\lambda_j,\quad Q=\sum_j r_j^2/\lambda_j<1,\quad
+ G(t)=\sum_j\frac{l_jr_j H_j}{\lambda_j+t},\quad
+ k(t)=\left(1+t-\sum_j\frac{r_j^2}{\lambda_j+t}\right)^{-1}.
+\]
+Let \(P_*=P\) if \(G(0)=0\), and \(P_*=P/(1-Q)\) otherwise.
+If \(P_*<1\), a binary ensemble with \(\dim F=l+(n+1)r\) and
+normalization \(C_0=\Tr X+(1+\sum_j\lambda_j)\Tr Y\) gives
+\begin{equation}\label{eq:arrow}
+ C_0(\chi_\M-\chi_\E)\ge
+ \int_0^\infty k(t)
+ \left[\Phi_\M(t,G(t))-\frac{\Phi_\E(t,G(t))}{1-P_*}\right]\rd t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let \(D\) be the real symmetric matrix with diagonal
+\((\lambda_1,\ldots,\lambda_n,1)\) and only the last row and column
+nonzero off the diagonal, with entries \(r_j\). Its Schur complement
+at the last coordinate is \(1-Q>0\). Write \(D_0\) for its diagonal
+part and \(D_\pm\) for the matrices with the two signs on those entries.
+With block row \(B=[l_1H_1\ \cdots\ l_n H_n\ 0]\), take
+\[
+ Z_\pm=\begin{pmatrix}X&B\\B^\dagger&D_\pm\otimes Y\end{pmatrix},
+ \qquad Z_0=(Z_++Z_-)/2.
+\]
+Use \(Z_\pm/C_0\) with equal probabilities. The two signs give the
+same spectrum before and after either channel.
+
+Apply \(\N\) equal to the identity, receiver or complement on each
+input block. Let \(U=\N(X), V=\N(Y), W_j=\N(H_j)\) and \(U_v=U+vI\).
+By complete positivity, \(W_jV^{-1}W_j^\dagger\le U\).
+For \(v\ge0\), eliminating the full lower block of \(\N(Z_+)+vI\)
+gives
+\[
+ A_D=U_v-\N(B)(D\otimes V+vI)^{-1}\N(B)^\dagger .
+\]
+Define \(A_{D_0}\) analogously. At \(v=0\) the subtracted term equals
+\[
+ \sum_j\frac{l_j^2}{\lambda_j}W_j V^{-1}W_j^\dagger+
+ \frac{\N(G(0))V^{-1}\N(G(0))^\dagger}{1-Q}\le P_* U .
+\]
+Indeed the numerator in the second term is bounded by \(Q\) times the
+first term by Cauchy--Schwarz. Increasing \(v\) only reduces this
+subtraction. Thus both complements are at least \((1-P_*)U_v\),
+proving strict positivity also for the inputs.
+
+In a spectral resolution \(V=\sum_\nu\nu\Pi_\nu\), block inversion
+of \(D+tI\) gives last diagonal entry \(k(t)\) in the inverse and
+\[
+ T_v=A_{D_0}-A_D
+ =\sum_\nu\frac{k(v/\nu)}{\nu}
+ \N(G(v/\nu))\Pi_\nu\N(G(v/\nu))^\dagger\ge0.
+\]
+The full sum defining \(G\) occurs before forming the quadratic term.
+For positive matrices of equal trace, integration of the difference
+of log determinants after adding \(vI\) gives the negative difference
+of their \(\Tr Z\ln Z\) values. This follows by integrating eigenvalue
+by eigenvalue and cancelling the endpoint terms at infinity. Thus
+\(C_0\chi_\N\) is the integral of the log determinant for the average
+minus that for the positive sign. The part from the eliminated blocks
+is independent of the channel after integration. Substituting \(v=t\nu\)
+leaves the same scalar integral for \(D_0,D\) times \(\Tr V=\Tr Y\).
+The remaining difference is
+\[
+ \ln\det A_{D_0}-\ln\det A_D
+ =\int_0^1\Tr[(A_{D_0}-hT_v)^{-1}T_v]\,\rd h .
+\]
+It lies between \(\Tr(U_v^{-1}T_v)\) and that trace divided by
+\(1-P_*\). Integrating the trace with \(v=t\nu\) gives
+\(\int_0^\infty k(t)\Phi_\N(t,G(t))\,\rd t\). Subtracting proves
+\eqref{eq:arrow}.
+\end{proof}
+
+\begin{lemma}\label{lem:det}
+For the same \(\lambda_j,H_j\), real \(a_j\) and a free parameter
+\(0<d<1/2\), set
+\[
+ f(t)=\sum_j\frac{a_j}{\lambda_j+t},\quad
+ J(t)=\sum_j\frac{a_jH_j}{\lambda_j+t}.
+\]
+\[
+ \varepsilon^2=\frac{d^2}{1+\sum_j1/\lambda_j},\qquad
+ \theta^2=\frac{d^2}{1+\sum_j a_j^2/\lambda_j}.
+\]
+The same dimension and normalization give
+\begin{equation}\label{eq:det}
+ C_0(\chi_\M-\chi_\E)\ge
+ \varepsilon^2\theta^2\int_0^\infty
+ \left[\Phi_\M(t,J(t))-\frac{\Phi_\E(t,J(t))}{1-2d^2}\right]
+ \frac{\rd t}{1+t}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use \(l_j=\varepsilon,\ r_j=\theta a_j\).
+Then \(P,Q\le d^2\), \(1\le(1+t)k(t)\le(1-Q)^{-1}\) and
+\((1-Q)(1-P_*)\ge1-2d^2\). Apply \eqref{eq:arrow} to the nonnegative
+terms separately. For \(H_j=H\) the profile is \(J(t)=f(t)H\).
+\end{proof}
+
+\section{Achievability with a finite side channel}
+
+The width required in \eqref{eq:local} is of order \(\sqrt d\) in
+\(u=\ln t\). We give a finite rational sum for which the cost of this
+localization can be estimated on the exponential scale.
+
+\begin{lemma}\label{lem:filter}
+Fix \(0<\alpha<1\). For \(\Omega\to\infty\) there are rational sums
+as in Lemma~\ref{lem:det} with \(O_\alpha(\Omega)\) nodes, all
+\(\lambda_j\) bounded above and away from zero depending only on
+\(\alpha\), such that \(h(u)=\ee^{u/2}f(\ee^u)\) satisfies
+\begin{align}
+ \int_{\R}|h|^2\,\rd u&=1+o(1),&
+ \int_{\R}u^2|h|^2\,\rd u&=(\pi^2/4+o(1))/\Omega^2,\notag\\
+ \int_{\R}|u|^3|h|^2\,\rd u&=o(\Omega^{-2}),&
+ \ln(1+\textstyle\sum_j a_j^2/\lambda_j)
+ &\le 2(\pi+\alpha\pi^2)\Omega+o(\Omega).\label{eq:mom}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let \(h_0\) have unitary Fourier transform
+\(\cos(\pi\omega/2)\mathbf 1_{[-1,1]}(\omega)\).
+Its squared norm is one and \(\int u^2|h_0|^2=\pi^2/4\)
+by differentiation, since the boundary values vanish.
+First use the target
+\[
+ h_*(u)=\sqrt\Omega\, h_0(\Omega u)\exp(-\alpha\Omega u^2).
+\]
+The three moment estimates follow by scaling and dominated convergence.
+For the third, \( |u|\exp(-2\alpha\Omega u^2)\) tends uniformly to zero,
+so we can use the finite second moment of \(h_0\).
+
+The nonunitary Fourier transform of \(k(u)=1/[2\cosh(u/2)]\) is
+\(\pi/\cosh(\pi\omega)\). Therefore, with ordinary convolution,
+\[
+ h_*=k*w,\qquad
+ w(x)=\frac{h_*(x+\im\pi)+h_*(x-\im\pi)}{2\pi}.
+\]
+Contour shifts are justified by the Gaussian and the entire bound
+\(|h_0(z)|\leq C\exp(|\Im z|)\) from the finite Fourier integral.
+On the real line \(w\) is real and
+\[
+ |w(x)|\le C\sqrt\Omega
+  \exp\big((\pi+\alpha\pi^2-\alpha x^2)\Omega\big).
+\]
+Truncate to \(|x|\le L_0=\sqrt{(\pi+\alpha\pi^2+1)/\alpha}\).
+The omitted convolution has exponentially small norm in
+\(L^2((1+|u|^3)\rd u)\) since the norm of a translated \(k\)
+grows only polynomially.
+
+Divide the interval into \(\lceil2L_0\rceil\) equal pieces.
+On each use positive Gauss--Legendre quadrature with
+\(r=\lceil C_\alpha\Omega\rceil\) nodes. On the unit complex disk
+about the center, \(k(\cdot-x)\) is holomorphic and uniformly bounded
+in the weighted space, by exponential decay and distance from the poles.
+There \(|w(x)|\le C\sqrt\Omega\,\ee^{b_\alpha\Omega}\) with
+\(b_\alpha=\pi+1+\alpha(\pi+1)^2\).
+By Cauchy's estimate the Taylor polynomial of the product through degree
+\(2r-1\) has error \(O_\alpha(\sqrt\Omega\,\ee^{b_\alpha\Omega}2^{-2r})\)
+on the piece. Exactness and positivity bound the quadrature error by
+twice this estimate times the piece length.
+Take \(2C_\alpha\ln 2>b_\alpha\). The total error is exponentially
+small, preserving the three moments.
+
+For the nodes and weights \(x_j,w_j\), set
+\(\lambda_j=\ee^{x_j}\), \(a_j=w_j w(x_j)\ee^{x_j/2}\).
+Then \(\ee^{u/2}a_j/(\lambda_j+\ee^u)=w_j w(x_j) k(u-x_j)\).
+There are \(O_\alpha(\Omega)\) nodes, \(|x_j|\le L_0\), and
+\(\sum_j w_j=2L_0\). The real-line estimate on \(w\) gives the cost
+in \eqref{eq:mom}.
+\end{proof}
+
+\subsection{A varying transition with one additional pole}
+
+Keep \(X,Y>0\) fixed, with the qubit index first and spectator
+dimensions \(l,r\). In the notation of Lemma~\ref{lem:arrow} put
+\(\Delta\Phi=\Phi_{\D_s}-\Phi_{\E_s}\).
+The dependence on \(d\) is implicit. The images of \(X,Y\) stay bounded
+below by a positive constant near \(d=0\), since the two channels
+map the identity to positive definite matrices there.
+
+\begin{lemma}\label{lem:motion}
+Suppose \(H,K\) are fixed rectangular matrices,
+\(\Delta\Phi(1,H)=0\) at \(d=0\) and
+\(g=\left.\partial_d\Delta\Phi(1,H)\right|_{d=0}>0\).
+At \(d=0\), for each channel, set
+\[
+ U=\N(X),\quad V=\N(Y),\quad W=\N(H),\quad
+ P=L_U+R_V,\quad T=P^{-1}W,\quad D=\N(K)-TV .
+\]
+If \(b=-\Delta\ip{D}{P^{-1}D}>0\), then
+\(\limsup_{d\downarrow0} L(d)\le\pi^2\sqrt{b/g}\).
+For each \(c>\pi^2\sqrt{b/g}\), a single use with side output dimension
+\(O_c(d^{-1/2})\) attains coherent information at least
+\(\exp(-c/\sqrt d)\) bits for all sufficiently small positive \(d\).
+\end{lemma}
+
+\begin{proof}
+At \(d=0\), partial trace from the complement to the receiver at the
+symmetric cloner gives \(\Delta\Phi(t,J)\le0\) for every \(t>0,J\).
+Indeed a receiver trial lifts by tensoring with the identity in the
+variational formula, preserving the linear and both quadratic terms.
+Thus the first derivatives in \(t\) and in every real direction of \(J\)
+vanish in the difference at \((1,H)\). For \(z=t-1\), expand with
+\(J=H+zK\). In each channel the coefficient of \(z^2\) is
+\(\ip{D}{P^{-1}D}\), by expanding
+\((P+zR_V)^{-1}\) to second order. Consequently for any bounded
+real function \(q\) smooth near 1 with \(q(1)=0,\ q'(1)=1\),
+\begin{equation}\label{eq:motion}
+ \Delta\Phi(\ee^u,H+q(\ee^u)K)
+   =g d-bu^2+O(d^2+d|u|+|u|^3).
+\end{equation}
+The possible second-order change in \(J\) disappears by stationarity.
+The estimate extends to all real \(u\) by boundedness.
+
+Take the filter of Lemma~\ref{lem:filter}. Choose a fixed
+\(\Lambda>2+2\sup_j\lambda_j\), uniformly in \(\Omega\) at fixed
+\(\alpha\). Use
+\[
+ q(t)=\frac{(1+\Lambda)(t-1)}{t+\Lambda},\qquad
+ \frac{q(t)}{t+\lambda}=\frac{A_\lambda}{t+\lambda}
+                    +\frac{B_\lambda}{t+\Lambda},\quad
+ A_\lambda=\frac{(1+\Lambda)(1+\lambda)}{\lambda-\Lambda},
+ \quad B_\lambda=\frac{(1+\Lambda)^2}{\Lambda-\lambda}.
+\]
+In Lemma~\ref{lem:det} use \(H_j=\rho(H+A_{\lambda_j}K)\) with the old residues \(a_j\),
+then one extra edge \(\rho K\) at pole \(\Lambda\) with residue
+\(\sum_j a_j B_{\lambda_j}\). For fixed \(\alpha\), a single \(\rho>0\) small enough
+gives \(H_jY^{-1}H_j^\dagger\le X\) on every edge, since the coefficients
+are bounded. Count the extra node in \(\varepsilon,\theta,C_0\).
+By Cauchy--Schwarz, \(1+\sum a_j^2/\lambda_j\) increases by at most a
+factor \(O_\alpha(n+1)\).
+
+The partial fractions give \(J(t)=\rho f(t)[H+q(t)K]\)
+in \eqref{eq:det}, retaining the cross term between transitions.
+
+Fix \(A>(\pi/2)\sqrt{b/g}\) and put \(\Omega=A/\sqrt d\).
+By \eqref{eq:motion} and Lemma~\ref{lem:filter} the integral, including
+the factor \(\rho^2\), is
+\[
+ \frac{\rho^2d}{2}\big[g-b\pi^2/(4A^2)+o(1)\big].
+\]
+Indeed the extra factor on \(\Phi_{\E_s}\) costs \(O(d^2)\), and
+replacing \(1/(1+\ee^u)\) by \(1/2\) in the leading terms costs
+\(O(d\int |u||h|^2+\int |u|^3|h|^2)=o(d)\).
+The coefficient of \(d\) is positive. Since \(C_0=O_\alpha(1+\Omega)\) and
+\(\varepsilon^{-2}\) grows at most polynomially in \(\Omega\),
+\eqref{eq:mom} and \eqref{eq:holevo} give a rate at least
+\(\exp(-2(\pi+\alpha\pi^2)\Omega-o(\Omega))\).
+We have \(\dim F=O_\alpha(\Omega)\), \(\dim G\le4\dim F\) by
+purification, and the side output dimension is their sum. Choose
+\(A\) close enough to \((\pi/2)\sqrt{b/g}\) and then \(\alpha>0\)
+small enough for the given \(c\), before sending \(d\) to zero.
+\end{proof}
+
+\subsection{A finite example with noncommuting weights}
+
+\begin{proof}[Proof of achievability in Theorem~\ref{thm:rate}]
+The fixed transition of Lemma~\ref{lem:spin} gives
+\((1568/27)b/g=385/384\) and will also give the finite estimate below.
+We improve the limiting constant by using \(l=6,\ r=2\).
+Here are all the data for a rational calculation, in a real basis.
+Put \(P_1=\sigma_1,\ P_2=-\im\sigma_2,\ P_3=\sigma_3\),
+\((s_1,s_2,s_3)=(1,-1,1)\), \((T_i)_{jk}=-s_j\epsilon_{ijk}\)
+and \(C_i=e_i\otimes I_2\), for the coordinate columns of \(\R^3\).
+Define
+\begin{align*}
+ y&=I_2+(144/1127)P_3,&
+ (Y_1,Y_2,Y_3)&=(-652P_1,-652P_2,-644P_3-36I_2)/1127,\\
+ x&=(7I_3\otimes y-4\textstyle\sum_i T_i\otimes Y_i)/9,&
+ R&=[s_1Y_1\ s_2Y_2\ s_3Y_3].
+\end{align*}
+Take
+\begin{align*}
+ \widehat X&=I_2\otimes x+
+ \tfrac19\sum_i P_i\otimes(4T_i\otimes y-s_i I_3\otimes Y_i-8C_iR),\\
+ Y&=I_2\otimes y+\sum_i s_i P_i\otimes Y_i,\qquad
+ \widehat H=\sum_i P_i\otimes(xC_i+C_i y).
+\end{align*}
+The metric \(G\) and direction \(\widehat K\) are given by
+{\small
+\[
+399185 G=
+\begin{pmatrix}
+399185&0&-61568&0&0&-116056\\
+0&399185&0&270224&303832&0\\
+-61568&0&399185&0&0&116056\\
+0&270224&0&399185&303832&0\\
+0&303832&0&303832&620945&0\\
+-116056&0&116056&0&0&250001
+\end{pmatrix},
+\]
+\[
+10^9\widehat K=
+\begin{pmatrix}
+0&706351&57992509&0\\
+-16034077&0&0&101658387\\
+0&-706351&-57992509&0\\
+-16034077&0&0&-101658387\\
+-61946777&0&0&0\\
+0&111329179&-83824469&0\\
+-55537313&0&0&17900229\\
+0&37293138&-1325403&0\\
+-55537313&0&0&-17900229\\
+0&37293138&-1325403&0\\
+0&-108240286&73618605&0\\
+0&0&0&-115146057
+\end{pmatrix}.
+\]}
+With \(S=I_2\otimes\sqrt G\), use \(X=S\widehat X S^{-1}\),
+\(H=S\widehat H\), \(K=S\widehat K\). In particular the first
+change is a similarity. For \(G,(I_2\otimes G)\widehat X,Y\) the
+matrices are symmetric and the smallest successive diagonal pivots
+in elimination without row exchanges are respectively
+\[
+ \frac{991581129}{2066580745},\qquad
+ \frac{1292712611322375}{18609800619782393},\qquad
+ \frac{375}{1127},
+\]
+so \(X,Y\) are positive definite.
+
+We give the arithmetic for Lemma~\ref{lem:motion} in coordinates that
+avoid square roots. Use the isometry with stacked blocks
+\((\sqrt{9+12d}\,I_2,\sqrt{1-4d}\,P_1,\sqrt{1-4d}\,P_2,
+\sqrt{1-4d}\,P_3)/\sqrt{12}\).
+Its two partial traces give the receiver and a complementary channel
+up to the choice of environment basis. For each channel, at zero use
+\[
+ \widehat U=\N(\widehat X),\quad V=\N(Y),\quad
+ \widehat W=\N(\widehat H),\quad \widehat Z=\N(\widehat K).
+\]
+Let \(M=I_{\rm out}\otimes G\). Solve
+\(\widehat U T+TV=\widehat W\) and
+\(\widehat U T'+T'V=D=\widehat Z-TV\).
+In physical coordinates the two solutions are multiplied on the left
+by \(\sqrt M\), so inner products below use
+\([A,B]=\Tr(A^\top M B)\).
+Direct substitution gives
+\[
+\begin{array}{c|cc}
+ &\D_s&\E_s\\ \hline
+ [\widehat W,T]&4728000/558859&4728000/558859\\
+ 2[\dot{\widehat W},T]-[T,\dot{\widehat U}T+T\dot V]
+    &2364000/79837&-2364000/79837
+\end{array}
+\]
+where dots denote \(d\)-derivatives. Thus \(g=4728000/79837\), and
+\(b=-\Delta[D,T']\) satisfies
+\[
+ 1.00123221929 < \frac{1568b}{27g} < 1.00123221930 .
+\]
+For example, to verify the last comparison, stack rows, form
+\(A=(M\widehat U)\otimes I+M\otimes V^\top\) and solve with right
+sides the stacked \(M\widehat W\) and \(MD\), in order. Then \([D,T']\)
+is the dot product of the second right side and solution. All entries
+are rational. In the derivative calculation replace one isometry
+numerator at a time by the stack with coefficients \(2,-2,-2,-2\).
+The displayed bounds and Lemma~\ref{lem:motion} prove the claim.
+\end{proof}
+
+\subsection{Two bounds at the same noise level}
+
+\begin{corollary}\label{cor:grid}
+At total Pauli error \(p=0.24999\),
+\[
+ 1.416\times10^{-192}<\ssq(\D_s)<10^{-150}
+ \quad\text{qubits per use}.
+\]
+The lower bound uses a side output of dimension at most \(1805\).
+\end{corollary}
+
+\begin{proof}
+The upper bound follows from Corollary~\ref{cor:finite}.
+For the lower bound we give a rational function with 357 simple poles.
+Put \(g=127/124,\ w=1/1000,\ R_j=g^{2j+1}\) and
+\(\lambda_j=(R_j+w)/(1+wR_j)\) for \(0\le j<177\).
+Let \(\mathcal L\) consist of \(1,50,1/50\) and all \(\lambda_j\)
+and their reciprocals. Define
+\begin{align*}
+ A(t)&=t(t+w)(1+wt)
+ \prod_{j=1}^{176}\prod_{z\in\{R_j,1/R_j\}}[t+w-z(1+wt)],\\
+ D_f(t)&=\prod_{\lambda\in\mathcal L}(t+\lambda),\qquad
+ f(t)=\frac{A(t)D_f(1)}{D_f(t)A(1)}
+     =\sum_{\lambda\in\mathcal L}\frac{a_\lambda}{t+\lambda}.
+\end{align*}
+The fractional linear change of the geometric grid keeps all the
+poles in a bounded interval. They are distinct, the numerator has
+degree 355, \(f(0)=0\) and \(f(1)=1\).
+
+Use the spin data of Lemma~\ref{lem:spin} with
+\(H_\lambda=\sqrt{45}H\), allowed since
+\(X-5HH^\dagger=3I-HH^\dagger\ge0\). In Lemma~\ref{lem:arrow} take
+\[
+ S=\sum_\lambda |a_\lambda|/\lambda,\quad
+ P=1/3000000,\quad Q=9999/10000,
+\]
+\[
+ l_\lambda=\sqrt{P|a_\lambda|/S},\quad
+ r_\lambda=\operatorname{sgn}(a_\lambda)\sqrt{Q|a_\lambda|/S}.
+\]
+Thus \(G(t)=\sqrt{45PQ}\, f(t)H/S\) and \(P_*=P\) by the exact
+zero at the origin. Define
+\[
+ \Delta(t)=F_{\D_s}(t)-F_{\E_s}(t)/(1-P),\quad
+ I=\int_0^\infty f^2\Delta\,\rd t,\qquad
+ J=\int_0^\infty f^2\Delta\,\rd t/t .
+\]
+We use the following enclosures.
+\begin{equation}\label{eq:finitegrid}
+ C_0=60+18\sum_\lambda\lambda<658482,\qquad
+ S<1.612\times10^{86},\quad 10^9 I>8.748,\quad 2.490<10^9 J<2.491 .
+\end{equation}
+In particular \(I>7J/2>0\).
+
+Clearing the positive denominator in \(\Delta\) gives a cubic with
+negative leading coefficient. Its signs at \(0,.9762,.9763,1,1.0242,1.0243\)
+are \(-,-,+,+,+,-\). Thus it has precisely two positive roots
+\(a,b\) in these brackets, with positive sign between. For \(z,t>0\),
+\[
+ \frac1{t+z}-\frac{z+ab/t}{(z+a)(z+b)}
+   =\frac{-z(t-a)(t-b)}{t(t+z)(z+a)(z+b)} .
+\]
+Multiplication by \(f^2\Delta\) gives a nonnegative difference.
+Since \(ab>.9998\) and \((z+a)(z+b)\le1.0003(1+z)^2\),
+\[
+ \int_0^\infty\frac{f(t)^2\Delta(t)}{t+z}\,\rd t
+ \ge\frac{zI+abJ}{(z+a)(z+b)}
+ \ge\frac{9998}{10003}J\,\frac{1+7z/2}{(1+z)^2}.
+\]
+The last rational factor is \(1-z/10+z(z-4)^2/[10(1+z)^2]\).
+The spectral measure of \(D\) at the last coordinate in
+Lemma~\ref{lem:arrow} gives a positive random variable \(Z\) with
+\(k(t)=\mathbb E[1/(t+Z)]\) and \(\mathbb E Z=1\).
+Averaging and applying \eqref{eq:arrow} and \eqref{eq:holevo} gives
+\[
+ \ssq(\D_s)\ge\frac{45PQ}{2 C_0\ln 2\,S^2}
+ \frac{9998}{10003}\frac9{10}J>1.416\times10^{-192}.
+\]
+Here \(\dim F=3+357+1\) and purification gives
+\(\dim G\le4\dim F\), proving the side dimension bound.
+
+To verify \eqref{eq:finitegrid} without quadrature, use
+\[
+ a_\lambda=\frac{A(-\lambda)D_f(1)}{D_f'(-\lambda)A(1)} .
+\]
+For \(f^2\Delta\), denote the coefficients at each pole \(-z\) of orders
+two and one by \(U_z,V_z\), using zero if absent. All \(z\) are positive.
+At \(z=\lambda\), put \(h=(t+\lambda)f(t)\) after cancellation.
+Then \(U_z=h^2\Delta,\ V_z=2hh'\Delta+h^2\Delta'\) at \(-z\).
+The four other poles are distinct from the grid. Use \(U_z=0\) and
+\(V_z=f(-z)^2\lim_{t\to-z}(t+z)\Delta(t)\) there. Direct integration gives
+\[
+ I=\sum_z(U_z/z-V_z\ln z),\qquad
+ J=\sum_z\left[-U_z/z^2+(V_z/z+U_z/z^2)\ln z\right] .
+\]
+There is no extra pole at zero. At infinity the simple coefficients
+sum to zero in each calculation.
+
+For a replay with outward dyadic intervals and 1152 fractional bits,
+cancel the pole under evaluation first. Normalize each factor at \(1\).
+Accumulate ratios, pairing the factor indexed by \(z\) in \(A\)
+with the denominator at \((z+w)/(1+wz)\). Pair \(t+w,1+wt\)
+with the two \(j=0\) factors in that order, and \(t\) with \(t+1\).
+Include the remaining normalized inverse factors for \(50,1/50\).
+Find the two nontrivial channel poles by the
+quadratic formula with integer square roots. For logarithms scale by
+powers of two to \(1\le x\le2\) and sum the first 400 odd terms for
+\(2\operatorname{arctanh}((x-1)/(x+1))\). The remaining series is
+bounded by \(2^{-1152}\) by geometric summation.
+\end{proof}
+
+\subsection{A criterion with uniform constants}
+
+We will use the same construction for a family of channels of fixed
+dimensions and full Choi rank. Use minimal complements. For a state
+\(\eta\) on the input and a fixed finite spectator, and a Hermitian
+tangent \(\xi\), put
+\[
+ \sld_\N(\eta,\xi)=
+ 2\ip{\N\xi}{(L_{\N\eta}+R_{\N\eta})^{-1}\N\xi}.
+\]
+This is the symmetric logarithmic derivative (SLD) Fisher information.
+It is the maximum of
+\(2\Tr[(\N\xi)A]-\Tr[(\N\eta)A^2]\) over Hermitian observables \(A\),
+with the traces taken on the full products. The optimizing equation is
+\(\{\N\eta,A\}/2=\N\xi\). These formulas give convexity in the channel
+and monotonicity under partial trace, by lifting trials. On a singular
+output the variational supremum is finite and attained when the
+kernel--kernel block of the tangent vanishes, as it does here.
+This follows entrywise in an eigenbasis.
+
+\begin{lemma}\label{lem:tangent}
+Suppose the Choi matrices and \(\eta\) are uniformly bounded below
+by positive multiples of the identity, \(\|\xi\|\) is bounded and
+\(\sld_\M-\sld_\E\ge c d\) for \(d\downarrow0\).
+Then one use with side output of dimension \(O(d^{-1/2})\)
+achieves at least \(\exp(-C/\sqrt d)\) bits.
+\end{lemma}
+
+\begin{proof}
+Take \(X=Y=\eta,\ H=c_1\xi\) for a uniformly small \(c_1>0\).
+Both output states are uniformly positive. For the complement this
+follows by writing the isometry as
+\(V|a\rangle=\sum_b |b\rangle M|b,a\rangle\).
+Then \(M^\dagger M=C_\M^\top\) in output-input order,
+\(M\) is square in a minimal dilation, and
+\(\E(X)=M(I\otimes X)M^\dagger\).
+There is a direct uniform bound. In an eigenbasis, for Hermitian
+\(W=\N H\), symmetrize the \(i,j\) summands in \(F_\N(t)/(1+t)\).
+With corresponding eigenvalues \(x,y\) of \(\N\eta\), each becomes
+\[
+ U_{ij}=\frac{|W_{ij}|^2(x+y)}{2(x+ty)(y+tx)}.
+\]
+Its excess over the corresponding summand in \(2F_\N(1)/(1+t)^2\)
+equals \(U_{ij}[(x-y)(t-1)/((x+y)(t+1))]^2\).
+For \(t=\ee^u\), the total excess is between zero and
+\(F_\N(0)u^2/4\), uniformly \(O(u^2)\). Since
+\(F_\N(1)=c_1^2\sld_\N/2\), for \(|u|\le1\) and small \(d\)
+we obtain
+\[
+ \frac{F_\M(\ee^u)-(1-2d^2)^{-1}F_\E(\ee^u)}{1+\ee^u}
+ \ge c_2 d-C_2 u^2 .
+\]
+Both profiles are uniformly bounded on the line, so increasing \(C_2\)
+extends the estimate to all \(u\). Fix \(\alpha=1/2\) in
+Lemma~\ref{lem:filter} and choose \(\Omega=A/\sqrt d\) with \(A\)
+large. The integral in \eqref{eq:det} is at least \(c_3 d\).
+The normalization and coupling factors cost at most \(\exp(C/\sqrt d)\)
+in reciprocal, and the purification dimension is at most twice the
+input dimension times \(\dim F\). This proves the claim by the
+two-reference argument.
+\end{proof}
+
+\section{A converse from two positive forms}\label{sec:general}
+
+We isolate which features of the cloner argument extend beyond
+depolarization. Let \(\N:A\to B\) admit an isometry
+\(A\to BB'C\) with identical marginal channels on \(B,B'\).
+Write \(\E\) for the complement \(B'C\), and identify \(B'\) with \(B\).
+Assume the channel dimensions are fixed, \(\dim B=m\), and
+\(C_\N\ge\beta I\) for fixed \(\beta>0\). The reference systems can be
+arbitrarily large. In the notation of Section~\ref{sec:cloner} put
+\(D=\supp\rho_R\otimes\supp\rho_F\),
+\(X_D=\Tr_A X,\ Y_D=\Tr_A Y\). For the channel, complement and
+trace onto \(D\), write \(P_Z=P(ZX,ZY)\) and \(g_Z=g_t(ZX,ZY)\),
+respectively, with \(Z=\N,\E,D\). Choi comparison with complete
+replacement gives
+\[
+ \beta I_B\otimes X_D\le \N X\le(\dim A)I_B\otimes X_D
+\]
+and likewise for \(Y\), with \(Y_D>0\). Let
+\(H=P_\N^{-1}\N X\), and let \(J\) denote its traceless-in-\(B\)
+part, in matrix form or in a fixed orthogonal basis.
+Write \(U=\E X-P_\E(H\otimes I_C)\).
+For every complex trial \(T\), varying the lifted optimizer by a
+complex multiple of \(T\) gives
+\begin{equation}\label{eq:residual}
+ |\ip{T}{U}|^2\le (g_\E-g_\N)\|T\|_{P_\E}^2 .
+\end{equation}
+The integral of \(g_\E-g_\N\) against \(\rd u\), \(u=\ln t\), is
+\(e=a-b_F(\N)-b_G(\N)\) by the same purity calculation as in
+\eqref{eq:e}. The integral of \(g_\N-g_D\) is \(b_F(\N)\).
+
+\begin{lemma}\label{lem:general}
+Suppose there are positive semidefinite forms \(L,R_0\) on the
+traceless coordinates, independent of \(t\), uniformly comparable,
+respectively, to left multiplication by \(X_D\) and right multiplication
+by \(Y_D\). Set \(W=L+tR_0,\ V=L-tR_0\). Suppose that
+\begin{equation}\label{eq:pencil}
+ \|VJ\|_{W^{-1}}^2\le C(g_\E-g_\N).
+\end{equation}
+Take constants independent of the input and references. With
+\(\Omega\ge1,\ f=\dim F\) and \(J_B(\N)=I(R;B_\N F)\) we have
+\begin{align}
+ b_F(\N)&\le C\Omega^2 e+
+ C\ee^{-2\pi\Omega}\min\{1,(1+\Omega^2)J_B(\N)\},\label{eq:band}\\
+ b_F(\N)&\le C f^2 e.\label{eq:degree}
+\end{align}
+\end{lemma}
+
+\begin{proof}[Proof of \eqref{eq:band}]
+Using the scalar part of \(H\) as a trial on \(D\) gives
+\(g_\N-g_D\le C\|J\|_W^2\). Set \(N_0=\int\|J\|_W^2\,\rd u\).
+As before, \(H\) tends to \(I_B\otimes\Pi_{\supp X_D}\) at zero
+and to zero at infinity, with rational dependence on \(t\).
+In a basis diagonalizing \(R_0^{-1/2} L R_0^{-1/2}\), denote the
+coordinates of \(R_0^{1/2}J\) by \(j_x\), indexed with multiplicity
+by the eigenvalues \(x\ge0\). The functions
+\(\sqrt x j_x,\ \ee^{u/2}j_x\) have total squared norm \(N_0\).
+Multiplying them by \((x-t)/(x+t)\) gives total squared norm at
+most \(Ce\) by \eqref{eq:pencil}. Their original total squared Fourier
+tail beyond \(\Omega\) is bounded by the last term of \eqref{eq:band}.
+Indeed, the two projection maps from \(H\) have squared norms bounded
+relative to \(L_{\N X}\) and \(R_{\N Y}\) by the comparisons above,
+which is all that was used in \eqref{eq:tail} and \eqref{eq:entropy}. In the latter proof
+retain \(I(R;B_\N F)\) before the last estimate by \(2S(R)\).
+
+For \(x>0\) consider the interval \(|u-\ln x|\le1/(4\Omega)\).
+By Fourier Cauchy--Schwarz, the band projection of each function has
+at most \(1/(2\pi)\) of its full squared norm there. Twice this and
+twice the squared tail bound the original mass there. Outside the
+interval the squared multiplier is at least \(c/\Omega^2\).
+For \(x=0\) it is one everywhere. Summing and absorbing \(N_0/\pi\)
+proves \eqref{eq:band}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:degree}]
+We use rational localization as in \cite[Section 5]{Iyer}.
+A direct pole count for entries of \(H\) can involve both \(F\) and
+its purifying partner \(G\). We remove the latter dependence by
+comparing the two Fourier numerators at a shift of one half in the
+real part of a complex power.
+
+Abbreviate \(X'=\N X,\ Y'=\N Y\). For a Hermitian \(T\) on \(B\),
+extended by the identity, put
+\begin{align*}
+ K_w&=(X')^{\im w}(Y')^{-\im w},&
+ L_w&=(X')^{1/2+\im w}(Y')^{-1/2-\im w},\\
+ d_w&=\|\sqrt{X'}[T,K_w]\|_2,&
+ r_w&=\|[T,L_w]\sqrt{Y'}\|_2 .
+\end{align*}
+Here the norm is Hilbert--Schmidt. On the kernel of \(X'\) use the
+identity for imaginary powers and zero for powers of positive real
+part. The former convention does not affect the weighted commutator
+since \(T\) commutes with the support. At frequency \(-w\ne0\) the
+sum of the squared Fourier norms of
+\(\sqrt{X'}[T,H]\) and \(\ee^{u/2}[T,H]\sqrt{Y'}\) equals
+\[
+ \tfrac{\pi}{2}D(w),\qquad
+ D(w)=d_w^2/\sinh^2(\pi w)+r_w^2/\cosh^2(\pi w).
+\]
+Indeed apply the two scalar transforms of \eqref{eq:tail}, keeping
+the phase \((\lambda/\mu)^{\im w}\). The first commutator vanishes
+at both endpoints, so differentiating and dividing away from zero
+suffices.
+
+For \(a\in\R\) define \(Z_a(w)=[(Y')^{-\im w}T(Y')^{\im w},L_a]\sqrt{Y'}\).
+Then
+\[
+ |r_{w+a}-d_w|\le\|Z_a(w)\|_2\le r_{w+a}+d_w .
+\]
+To see this, expand the commutator using
+\(L_{w+a}=K_w(Y')^{\im w}L_a(Y')^{-\im w}\).
+One term has norm \(\|Z_a(w)\|_2\). The other has norm
+\(\|[T,K_w](Y')^{\im w}\sqrt{X'}\|_2
+ =\|[T,K_w]K_w^\dagger\sqrt{X'}\|_2=d_w\).
+The first equality uses a right unitary commuting with \(X'\).
+The second uses self-adjointness of \(T-K_wTK_w^\dagger\).
+In a product eigenbasis of \(Y'=\rho_R\otimes Y'_{BF}\), the conjugated
+\(T\) preserves the \(R\) index. In each entry of \(Z_a(w)\), each of
+the two products therefore uses at most \(mf\) intermediate indices.
+Every entry is an exponential sum of at most \(M=2mf\) frequencies.
+
+Fix \(0<s<1\) and \(\sigma=\pm1\). Use subscripts \(j\) for values
+at \(w_j=\sigma(s+j)\), and let \(A^2=\sum_{j=0}^M(d_j^2+r_j^2)\).
+For \(a=0,\sigma\) we have \(\sum_{j<M}\|Z_{a,j}\|_2^2\le2A^2\).
+For each scalar entry \(z_j\), multiply its generating series by
+\(\prod(1-\lambda t)\) over its at most \(M\) unit roots.
+The resulting polynomial has degree below \(M\) and coefficients
+bounded by \(2^M\max_{j<M}|z_j|\). The reciprocal series coefficients
+at degree \(k\) are bounded by \(2^{M+k}\). Bounding the squared
+maximum by the sum of squares before summing over entries gives
+\(\|Z_{a,k}\|_2\le\sqrt2 M\,2^{2M+k}A\).
+Now \(r_{j+1}\le r_j+\|Z_{0,j}\|_2+\|Z_{\sigma,j}\|_2\) and
+\(d_j\le r_j+\|Z_{0,j}\|_2\).
+Summing the geometric progression bounds
+\((r_k^2+d_k^2)^{1/2}\) by \(8M\,2^{2M+k}A\).
+Consequently for \(k\ge8M\),
+\[
+ \sqrt{D_k}\le24M\,2^{2M+k}\ee^{\pi(M+1)-\pi k}
+       \Big(\sum_{j=0}^M D_j\Big)^{1/2}
+ \le\ee^{-k}\Big(\sum_{j=0}^M D_j\Big)^{1/2}.
+\]
+For the last inequality take logs. At \(k=8M\) it reduces to
+\(\ln(24M)+\pi+(10\ln2+8-7\pi)M<0\), and the bound improves with \(k\).
+
+Integrate in \(s\), sum the two signs and use
+\(\sum_{k\ge8}(k+1)^2\ee^{-2k}<1\).
+The second moment of \(D\) is at most \(65 M^2\) times its integral.
+By Plancherel, writing a dot for differentiation in \(u\),
+\[
+ \int\|[T,\dot H]\|_{P_\N}^2\,\rd u
+ \le66M^2\int\|[T,H]\|_{P_\N}^2\,\rd u .
+\]
+For the second weight take \(Q=[T,H]\sqrt{Y'}\). Integration by parts
+gives \(\int\ee^u\|\dot Q\|_2^2=\int\|(\ee^{u/2}Q)'\|_2^2+
+\tfrac14\int\ee^u\|Q\|_2^2\).
+Now sum over a fixed Hermitian basis for \(T\).
+By Choi comparison one may replace the two weights by the spectator
+weights up to uniform factors. The commutators on the fixed matrix
+factor have precisely the scalars as common kernel. Thus
+\(\int\|\dot J\|_W^2\,\rd u\le C M^2 N_0\).
+The derivative of \(\ip{J}{VJ}\) integrates to zero by the rational
+endpoint estimates. Since \(\dot V=-tR_0\), \eqref{eq:pencil} yields
+\[
+ N_0=\int\big(\ip{J}{VJ}+4\Re\ip{\dot J}{VJ}\big)\,\rd u
+ \le C M\sqrt{eN_0}.
+\]
+Together with \(b_F(\N)\le C N_0\) this proves \eqref{eq:degree}.
+\end{proof}
+
+\subsection{Changing the channel and counting physical uses}
+
+Let \(\|\M-\N\|_\diamond\le\varepsilon\).
+If \(v=\varepsilon\dim A/\beta\) is small and positive then
+\(\M=(1-v)\N+v\N_1\) for a channel \(\N_1\), since
+\(\|C_\M-C_\N\|\le\varepsilon\dim A\).
+For a fixed input \(b_F\) is convex in the channel by joint convexity
+of relative entropy in \(I(R;BF)\), with \(I(R;F)\) fixed.
+Also \(b_F\le a\) by data processing. Writing
+\(B(\N)=b_F(\N)+b_G(\N)\), we have
+\begin{equation}\label{eq:perturb}
+ B(\M)-a\le vB(\N)-(1-2v)e .
+\end{equation}
+Thus \eqref{eq:degree} requires \(k(\M)\ge c/\sqrt\varepsilon\)
+by taking \(f=g=k\) for a one-use side input.
+Choose \(\Omega=c_0/\sqrt\varepsilon\) with \(c_0>0\) sufficiently
+small. By \eqref{eq:band}, we can absorb the multiple of \(e\) and
+obtain \(\ssq(\M)\le\exp(-c/\sqrt\varepsilon)\).
+
+We strengthen the physical-use conclusion to all quantum references,
+including mixed inputs. Put \(b(\M)=b_F(\M)\),
+\(h(\M)=I(R;E_\M\mid F)=a-b_G(\M)\), and
+\(J_B(\M)=I(R;B_\M F),\ J_E(\M)=I(R;E_\M F)\).
+These definitions use the same arbitrary state on \(RAF\), with \(G\)
+a purification. The Choi floor lets us write \(\N\) as a mixture of
+complete replacement with weight \(\lambda=m\beta/2\) and a channel.
+Convexity applied on \(G\) gives \(h(\N)\ge\lambda a\).
+Also \(h(\M)\ge(1-v)h(\N)\) and \(b(\M)\le(1-v)b(\N)+va\).
+Since \(h(\N)=b(\N)+e\), for \(v\le\lambda/8\) these imply
+\[
+ (1+v)b(\M)-h(\M)\le(3v/\lambda)b(\N)-e/2 .
+\]
+Thus \eqref{eq:degree} excludes even a conditional advantage if
+\(v f^2\) is sufficiently small, regardless of purifying dimension.
+In \eqref{eq:band} choose \(\Omega=c_0/\sqrt v\) with \(c_0>0\)
+sufficiently small, so that the first term absorbs into \(e/2\).
+Use \(J_B(\N)\le J_E(\N)\le J_E(\M)/(1-v)\) in the second term.
+Absorbing the polynomial in \(\Omega\) into a weaker exponential gives
+\begin{equation}\label{eq:one}
+ J_B(\M)+v b(\M)\le(1+\gamma)J_E(\M),\qquad
+ \gamma=Cv\exp(-c/\sqrt v).
+\end{equation}
+The factor \(J_E(\M)\) matters for nearly independent references.
+
+For any order on the \(n\) sites let \(J_j\) be the information
+between \(R\) and all outputs after replacing the first \(j\) receiver
+outputs in this order by their environments. Use all remaining outputs
+as the conditioning system in the single-site comparison.
+Equation~\eqref{eq:one} gives \(J_{j-1}\le(1+\gamma)J_j\).
+Retain the additional conditional term at the first site, and
+average over a uniform first site. This yields
+\begin{equation}\label{eq:omit}
+ J_0+\frac vn\sum_i I(R;B_i\mid B_{\ne i})\le(1+\gamma)^n J_n .
+\end{equation}
+
+There is a useful reverse estimate for any channel \(\M\) with
+\(\beta' I\le C_\M\le\Lambda I\). Namely,
+\begin{equation}\label{eq:reverse}
+ \sum_i I(R;B_i\mid B_{\ne i})\ge
+ (\beta'/\Lambda)^n I(R;B^n).
+\end{equation}
+Apply \(\M^{\otimes n}\) to \(\rho_{RA^n}\) and
+\(\rho_R\otimes\rho_{A^n}\), giving \(Z,Y'\). Compare the weight
+\(P=P(Z,Y')\) with \(P_0=P(Z_0,Z_0)\) for
+\(Z_0=\rho_R\otimes I/m^n\).
+Tensoring the complete positivity inequalities yields
+\((m\beta')^n P_0\le P\le(m\Lambda)^n P_0\).
+The variational loss upon deleting site \(i\) is the squared
+\(P\)-distance of the global optimizer from the subspace identity on
+that site. In \(P_0\), expand the receiver matrices in an orthogonal
+product basis containing local identities. The sum of squared
+distances dominates the squared distance to the intersection, since
+each nonconstant word is counted at least once. Comparing both ways
+and integrating gives \eqref{eq:reverse}.
+Here \(\beta'\ge\beta/2\) for small enough \(\varepsilon\), and
+\(\Lambda=\dim A\) suffices. Combining \eqref{eq:omit} and
+\eqref{eq:reverse} gives
+\[
+ \left(1+\frac vn(\beta'/\Lambda)^n\right)J_0
+ \le(1+\gamma)^n J_n.
+\]
+For \(1\le n\le c_1/\sqrt v\) and sufficiently small \(c_1,v>0\),
+\((1+\gamma)^n-1\le n2^n\gamma<(v/n)(\beta'/\Lambda)^n\).
+This follows by cancelling \(v\) and taking logarithms. Hence
+\(J_0\le J_n\), with equality only if both vanish. The conclusion
+allows every joint input on \(RA^n\) and every finite \(R\).
+For classical \(R\) it excludes positive private information, and
+for a purification \(J_0-J_n\) is twice the coherent information.
+
+\section{Triangles at the qubit boundary}\label{sec:triangle}
+
+We now construct both the forms in Lemma~\ref{lem:general} and a
+uniformly conditioned tangent for Lemma~\ref{lem:tangent}.
+Throughout this section \(\N\) is a qubit-to-qubit channel on the
+boundary of \(\AD\) and \(C_\N\ge\beta I>0\).
+
+\subsection{A filtered dilation}
+
+Write \(C=C_\N\) in output-input order \(BA\), with \(A\) here
+the input copy. A channel is antidegradable exactly when its Choi
+matrix has an extension to \(BB'A\) with identical \(BA,B'A\)
+marginals. One direction uses the degrading map. Conversely a
+purification of the extension is a dilation of the channel, with a
+second copy of the output in its environment.
+Chen et al.\ \cite{Chen} characterized two-qubit symmetric extension
+and used a supporting Hamiltonian, and Yu \cite[Section~4.2, Step~1]{Yu}
+used a supporting hyperplane of the antidegradable Choi cone at a
+boundary channel. We give a direct version of the
+support argument. The image of the positive cone under averaging
+the \(BA,B'A\) marginals is exactly the extension cone, by swap
+averaging. It is closed since trace is preserved. Its interior would
+give relative interior in the channel slice, so \(C\) lies on its
+boundary. Separation supplies a nonzero Hermitian support \(Z\) with
+\[
+ \Tr ZC=0,\qquad W=(Z_{BA}+Z_{B'A})/2\ge0 .
+\]
+Every extension is supported in \(\ker W\), of dimension at least two
+because tracing out a qubit at most doubles rank. We have
+\(Z\not\ge0\) since \(C>0\), yet \(Z\) is nonnegative on product
+vectors by testing \(W\) on \(|bba\rangle\).
+
+In any output basis write \(Z=\left(\begin{smallmatrix}A&G\\G^\dagger&D
+\end{smallmatrix}\right)\), temporarily using \(A,D\) for the diagonal
+blocks. Both are positive definite. Indeed if \(Ak=0\) for a unit
+vector \(k\), then \(W|00k\rangle=0\) and \(G^\dagger k=0\), hence
+\(Z|0k\rangle=0\). Choose input coordinates with \(k=|0\rangle\).
+A vector with coefficient \(\psi_{11}\ne0\) becomes a product vector
+upon adding a multiple of \(|00\rangle\) to set its coefficient
+determinant to zero. The quadratic form is unchanged. By density this
+would imply \(Z\ge0\). Exchange the labels for \(D\).
+
+On the antisymmetric output space \(W\) acts as \((A+D)/2>0\).
+On the ordered symmetric basis \(00,(01+10)/\sqrt2,11\), it acts as
+\[
+ \begin{pmatrix}
+ A&G/\sqrt2&0\\
+ G^\dagger/\sqrt2&(A+D)/2&G/\sqrt2\\
+ 0&G^\dagger/\sqrt2&D
+ \end{pmatrix}.
+\]
+Eliminating the ends leaves a two-dimensional Schur complement with
+nullity at least two, hence zero. Thus \(\dim\ker W=2\) and
+\(K=D-G^\dagger A^{-1}G=-(A-GD^{-1}G^\dagger)\).
+Neither \(K\) nor \(-K\) is positive semidefinite, since either
+would imply \(Z\ge0\). The two-dimensional \(K\) is indefinite.
+In \(\det A\det K=\det Z=\det D\det(-K)\) we can therefore cancel,
+giving \(\det A=\det D\) in every output basis.
+
+We use the supporting filter of \cite[Lemma 2 and Theorem 3, Eqs.~(26)--(34)]{Mact}, giving the
+normalization explicitly to track uniformity.
+Normalize \(Z\) so \(Z_0=\Tr_B Z/2>0\) has trace two. Apply the
+congruence \(I\otimes Z_0^{-1/2}\) to \(Z\) and its inverse to \(C\)
+and the extension.
+The diagonal blocks now have the form \(I\pm X\), so equality of
+determinants forces \(\Tr X=0\). This holds in every output basis.
+A signed singular value decomposition of the real Pauli coefficient
+matrix, implemented by local rotations, therefore gives
+\[
+ Z'=I+\sum_{i=1}^3\lambda_i\sigma_i\otimes\sigma_i .
+\]
+
+On antisymmetric outputs \(W'\) is the identity. On symmetric outputs
+use the orthonormal basis
+\(\operatorname{vec}(\sigma_i\im\sigma_2)/\sqrt2\), writing the first
+matrix index on \(B'\).
+The mean Pauli generators have entries \(-\im\epsilon_{kij}\) by
+commutation. Conjugating \(W'\) by the block unitary with blocks
+\(\sigma_i\) gives \(D_\lambda\otimes I\) there, where
+\(D_\lambda\) has diagonal 1 and entries \(-\lambda_k\) at \(i,j\)
+for distinct \(i,j,k\). Thus \(D_\lambda\) is a singular positive
+correlation matrix. It has rank two since the congruence preserves
+\(\dim\ker W=2\). The transformed extension has rank two since its
+marginal has rank four.
+
+Choose a real unit null vector \(r\) of \(D_\lambda\).
+We can arrange \(r_i\ge0\) by an overall sign and an even number of
+sign changes. Indeed an input Pauli rotation taking
+\(\lambda_i\) to \(s_i\lambda_i\) with \(\prod s_i=1\)
+conjugates \(D_\lambda\) by \(\diag(s_i)\).
+Writing \(D_\lambda\) as the Gram matrix of planar unit vectors
+\(n_i\) gives \(\sum r_i n_i=0\).
+
+Purify the extension by a qubit \(K\). Its supporting kernel has two columns with
+entries \(\sum_i r_i(\sigma_i\im\sigma_2)_{b'b}
+(\sigma_i)_{ak}/\sqrt2\), with column index \(k\).
+The purification multiplies these columns by an invertible coefficient
+matrix. Undoing the input filter, we obtain the following isometry in
+suitable output bases, writing \(R_i=\sigma_i^\top\).
+\begin{equation}\label{eq:triangle}
+ \begin{aligned}
+ V|a\rangle&=\sum_b |b\rangle_B M|b,a\rangle,\qquad
+ M_0=\sum_i r_i\sigma_i\otimes R_i,\\
+ M&=(I\otimes U)M_0(\im\sigma_2\otimes I)(I\otimes T).
+ \end{aligned}
+\end{equation}
+Here \(M\) has rows \(B'K\), columns \(BA\), and \(U,T\)
+are invertible. We have \(C=(M^\dagger M)^\top\) in these bases,
+\(\E(X)=M(I\otimes X)M^\dagger\) and \(\N=\Tr_K\E\).
+The vectorizations of \(I,\sigma_i\) diagonalize \(M_0\) with
+eigenvalues \(s=\sum_i r_i,\ 2r_i-s\).
+Since \(M\) is invertible the triangle inequalities are strict, and a
+zero side is impossible.
+
+For explicit conditioning write \(F\) for \(Z_0\) in the rotated
+coordinates and \(L\) for the coefficient matrix multiplying the two
+kernel columns. Taking the input marginal and its trace gives
+\[
+ F=\sum_i r_i^2\sigma_i LL^\dagger\sigma_i,\qquad \Tr LL^\dagger=2.
+\]
+Here \(U=L^\top/\sqrt2,\ T=(F^{-1/2})^\top\) up to basis choices.
+Move the right factors of \(M\) across \(M^\dagger M\ge\beta I\)
+to get
+\[
+ M_0(I\otimes U^\dagger U)M_0
+ \ge\beta(I\otimes T^{-\dagger}T^{-1}).
+\]
+Test on the normalized vectorizations of \(\sigma_i\). Their second
+marginal is \(I/2\), so \(d_i=s-2r_i\ge\sqrt{2\beta}\).
+Then \(r_i=(d_j+d_k)/2\ge\sqrt{2\beta}\) for distinct indices and
+\(\beta\le1/6\). Pauli averaging gives
+\(2I\ge F\ge2\beta(4I-LL^\dagger)\ge4\beta I\).
+The filtered Choi matrix is at least \(4\beta^2 I\).
+The leading eigenvector of the extension contributes a marginal
+of rank at most two. Project onto its kernel to see that the second
+eigenvalue of the extension is at least \(8\beta^2\). Thus
+\(\sigma_{\min}(U)\ge2\beta\) and both \(U,T\) and their inverses
+are uniformly bounded.
+
+\subsection{The two forms}
+
+For the following block calculation let
+\[
+ b_i=\sum_j r_j^2-2r_i^2,\qquad
+ \Gamma=\Big(\sum_i r_i^2\Big)^2-2\sum_i r_i^4,\qquad
+ \alpha_i=r_i b_i/\Gamma,\qquad H_1=I-2\alpha r^\top .
+\]
+Here \(\alpha^\top r=1\) and \(\Gamma=s\prod d_i\) is sixteen times
+the squared area. For \(a=\sqrt{2\beta}\), expanding in \(d_i-a\ge0\)
+gives \(\prod d_i\ge a^2(s-2a)\) and
+\(\sum d_i^2\le(s-2a)^2+2a^2\). Since \(4=s^2+\sum d_i^2\),
+\(\Gamma\ge4\beta(1-3\beta)\ge2\beta\).
+Define \(S_{kj}\) by
+\[
+ M^{-1}(\sigma_j\otimes I)M
+ =I\otimes S_{0j}+\sum_{k=1}^3 R_k\otimes S_{kj}.
+\]
+For \(k>0\),
+\begin{equation}\label{eq:blocks}
+ S_{kj}=T^{-1}(H_1)_{kj}R_kR_jT.
+\end{equation}
+Indeed \(U\) cancels. The Bell eigenvalues give
+\(M_0^{-1}=\alpha_0 I+\sum_i\alpha_i\sigma_i\otimes R_i\), with
+\(4\alpha_0=1/s+\sum_i(2r_i-s)^{-1}\).
+Multiplication by \(M_0\) gives
+\(\alpha_0r_l+\alpha_j r_k+\alpha_k r_j=0\) for distinct indices.
+Conjugation by \(\im\sigma_2\) sends \(\sigma_k\) to \(-R_k\).
+The diagonal coefficient is then \(1-2\alpha_jr_j\), and the
+off-diagonal coefficient of \(R_kR_j\) is
+\(\alpha_0r_l+\alpha_jr_k-\alpha_kr_j=-2\alpha_kr_j\).
+
+Write \(D_r=\diag(1/r_i)\), with \(\mathbf 1\) the column of ones, and put
+\[
+ U_0=\frac{\Gamma}{2}D_r(I-\mathbf 1\mathbf 1^\top)D_r,\qquad
+ G_0=U_0H_1=U_0+2rr^\top .
+\]
+Indeed \(U_0\alpha=-r\).
+The matrix \(G_0\) retains two positive directions from \(U_0\), and
+\(\det G_0=-\det U_0=\Gamma^3/(4\prod r_i^2)>0\).
+Thus \(G_0>0\).
+Use the test blocks \(P_{ki}=T^\dagger(U_0)_{ki}R_kR_i T\).
+Each is anti-Hermitian because \(U_0\) has zero diagonal. With all
+block indices positive,
+\[
+ L_0=P^\dagger S=S^\dagger P>0,
+\]
+since this product is the congruence by \(I_3\otimes T\) of
+\(\diag(R_i)(G_0\otimes I)\diag(R_i)\). The lower and upper bounds
+are uniform by compactness.
+
+We verify \eqref{eq:pencil}. Use \(H=I\otimes H_0+\sum_j\sigma_j
+\otimes J_j\) for the optimizer of Section~\ref{sec:general}.
+For a test triple \(Z\) define
+\begin{align*}
+ \ip{Z}{LJ}
+ &=\Tr\left[X\sum_{ij}(L_0)_{ji}\otimes J_j Z_i^\dagger\right],\\
+ \ip{Z}{R_0J}
+ &=\Tr\left[Y\sum_{ij}(L_0)_{ij}\otimes Z_i^\dagger J_j\right].
+\end{align*}
+On the diagonal these expressions sandwich \(L_0\otimes I_D\)
+by the block row of the \(I\otimes J_j\) and by the corresponding
+column, respectively. The two required comparisons follow.
+Write \(U_*= \E X-P_\E(H\otimes I_K)\).
+The \(R_k\) coefficient of \(M^{-1}U_*M^{-\dagger}\) for \(k>0\) is
+\[
+ -X\sum_j(S_{kj}^\dagger\otimes J_j)
+ -t\sum_j(S_{kj}\otimes J_j)Y .
+\]
+Pair it with \(\sum_i P_{ki}\otimes Z_i\) and sum in \(k\).
+Cyclicity, \(P_{ki}^\dagger=-P_{ki}\) and the two products defining
+\(L_0\) give \(\ip{Z}{(L-tR_0)J}\).
+Equivalently this is the pairing with \(U_*\) of the trial
+\[
+ T_*=\tfrac12 M^{-\dagger}
+ \Big(\sum_{ki}R_k\otimes P_{ki}\otimes Z_i\Big)M^{-1}.
+\]
+Its squared \(P_\E\)-norm is at most \(C\|Z\|_{L+tR_0}^2\).
+Indeed \(X\le2 I\otimes X_D\) by Pauli averaging, and likewise for
+\(Y\). The remaining factors act on fixed dimensions with uniformly
+bounded norms. Apply \eqref{eq:residual} and take the dual norm.
+This proves \eqref{eq:pencil}.
+
+\subsection{A tangent at every triangle}
+
+We give an explicit, uniformly conditioned form of the equality
+in \cite[Lemma 4.11]{Iyer}. Put
+\[
+ \lambda=\frac{b_3}{2r_1r_2},\qquad
+ D_\pm=I\pm\lambda R_1R_2/\im,\qquad
+ z=(b_1,\im b_2,0)/\sqrt{b_1^2+b_2^2}.
+\]
+We have \(1-\lambda^2=\Gamma/(4r_1^2r_2^2)>0\) and
+\(b_1+b_2=2r_3^2>0\). Write \(S^0_{kj}=(H_1)_{kj}R_kR_j\).
+In every row
+\begin{equation}\label{eq:rows}
+ D_+\sum_i z_i(S^0_{ki})^\dagger+\sum_i z_iS^0_{ki}D_-=0 .
+\end{equation}
+For the first two rows use
+\(b_j(H_1)_{jj}=-\lambda b_k(H_1)_{jk}\) for
+\((j,k)=(1,2),(2,1)\), by substitution. In the third row both
+products anticommute with \(R_1R_2\).
+
+Let \(F_0\) be a qubit. In its basis take \(\eta\) to be the
+trace-normalized diagonal block pair \(T^{-1}D_\pm T^{-\dagger}\).
+Let \(A_0\) on \(BF_0\) have zero diagonal blocks and upper off-diagonal
+block \(\sum_i z_i\sigma_i\), with the lower its adjoint. Then there
+is a Hermitian \(\xi\) such that
+\[
+ \{\E\eta,A_0\otimes I_K\}/2=\E\xi,\qquad
+ \{\N\eta,A_0\}/2=\N\xi .
+\]
+For the first equality, conjugate the left side by \(M^{-1}\) and its
+adjoint. Equations \eqref{eq:blocks} and \eqref{eq:rows} annihilate the
+traceless coefficients, leaving \(I\otimes\xi\). Trace over \(K\)
+for the second. Subtract \(I\otimes C_0\) from \(A_0\) and
+\(\{\eta,I\otimes C_0\}/2\) from \(\xi\), where
+\(\{\eta_{F_0},C_0\}/2=\Tr_A\xi\).
+This preserves the equations and makes the spectator marginal of the
+tangent zero. Write \(A=A_0-I\otimes C_0\). Since
+\(\Tr_B A^2=2I+2C_0^2\), Choi comparison gives
+\[
+ \sld_\N=\sld_\E=\Tr[(\N\eta)A^2]\ge
+ \beta\Tr[(I\otimes\eta_{F_0})A^2]\ge2\beta .
+\]
+Moreover \(D_\pm\ge(\Gamma/2)I\) and the normalizer is \(2\Tr F=4\).
+Hence \(\eta\ge\beta^2 I\). The centering equation bounds \(C_0\)
+uniformly, since the unadjusted tangent is bounded by conjugating
+the environmental equation by \(M^{-1}\). Thus the adjusted \(\xi\)
+is uniformly bounded as well.
+
+\begin{proof}[Proof of Theorem~\ref{thm:full}]
+Take a nearest antidegradable channel \(\N\).
+It is a boundary point, with \(C_\N\ge\eta_0 I/2\) for small \(\delta\).
+The pencil verification and Section~\ref{sec:general} give all three
+converse bounds.
+
+For the direct part, let \(\mathcal R\) replace the input by \(I/2\)
+and now choose \(\N=(1-w)\M+w\mathcal R\) at the first intersection
+of this segment with \(\AD\), as in \cite[Sections~4.1--4.2, Step~0]{Yu}. Then \(w\ge\delta/2\) and \(w=O(\delta)\).
+Indeed the diamond ball of radius \(r=1/8\) about \(\mathcal R\)
+among trace-preserving Hermiticity-preserving maps lies in \(\AD\).
+Its Choi matrices are \(I/2+H\) with \(\Tr_B H=0\) and
+\(\|H\|\le2r=1/4\) by the Bell test. An extension is
+\[
+ I/4+H_{BA}\otimes I_{B'}/2+H_{B'A}\otimes I_B/2
+\]
+in the indicated registers. At \(w_0=\delta/(r+\delta)\) the mixture
+equals the corresponding mixture of a nearest channel \(\N_*\)
+and \(\mathcal R+(1-w_0)(\M-\N_*)/w_0\) in that ball.
+This boundary channel again has Choi matrix at least \(\eta_0 I/2\).
+
+Apply the preceding tangent and the postprocessing argument
+of \cite[Section 4.3]{Iyer}.
+The replacement kills the tangent. By convexity
+\(\sld_\M\ge\sld_\N/(1-w)\).
+The complement of \(\M\) is obtained from a complement of \(\N\) by
+discarding the extra environment of the output depolarization
+taking \(\M\) to \(\N\). Dilation isometries preserve the information,
+so \(\sld_{\M^c}\le\sld_{\N^c}=\sld_\N\).
+The gap is at least \(\beta\delta\). Lemma~\ref{lem:tangent} completes
+the proof.
+\end{proof}
+
+\section{Depolarization in any fixed dimension}
+
+\begin{proof}[Proof of Theorem~\ref{thm:qudit}]
+We use the cloner and commutator calculation of
+\cite[Lemmas 5.13--5.16]{Iyer} in the two-state variational problem. Let
+\(|\phi\rangle=\sum_i|ii\rangle\) be unnormalized on \(B'C\),
+\(\Phi=|\phi\rangle\langle\phi|\), and
+\(T=(I+\Phi)/\sqrt{2(m+1)}\).
+The isometry
+\[
+ |\psi\rangle\longmapsto
+ \frac{|\psi\rangle_B|\phi\rangle_{B'C}
+       +|\psi\rangle_{B'}|\phi\rangle_{BC}}{\sqrt{2(m+1)}}
+\]
+gives \(\N=\mathcal P_{q_*}\) and \(\E(X)=T(X\otimes I_C)T\).
+Use the traceless projection \(\Pi Z=Z-I_B\otimes\Tr_B Z/m\)
+and \(J=\Pi H\) in Section~\ref{sec:general}.
+On this subspace set
+\[
+ LJ=(I\otimes X_D)J+\frac m{m+1}\Pi(XJ),\qquad
+ R_0J=J(I\otimes Y_D)+\frac m{m+1}\Pi(JY).
+\]
+Both are positive compressions with the required comparisons by
+\(X\le m I\otimes X_D\) and the analogous bound for \(Y\).
+
+The residual in \eqref{eq:residual} satisfies
+\[
+ -2\Tr_C[\Phi,U]=(L-tR_0)J .
+\]
+Indeed \([\Phi,T^{-1}UT^{-1}]=2[\Phi,U]\) by the two eigenvalues of
+\(T\). Terms with an identity on \(C\) disappear after the commutator
+and trace. Up to those terms, \(-T^{-1}UT^{-1}\) equals
+\[
+ X(\Phi J-J\Phi/(m+1))+t(J\Phi-\Phi J/(m+1))Y.
+\]
+Use \(\Phi J\Phi=0,\ \Phi^2=m\Phi\) and
+\(\Phi X\Phi=\Phi\otimes X_D\), and likewise for \(Y\).
+The adjoint of the fixed commutator and trace map acts only on
+\(B'C\). Its squared cost in \(P_\E\) is bounded by a constant
+times the squared norm in \(L+tR_0\) by the same comparisons to
+spectator weights as in Section~\ref{sec:triangle}.
+Thus \eqref{eq:residual} proves \eqref{eq:pencil}. Section~\ref{sec:general}
+gives both converse claims, with \(\beta=1/[2(m+1)]\).
+
+For the direct part use the pair of \cite[Example 2]{Iyer} with
+spectator \(F_0\) of dimension \(m\). Write
+\(|v\rangle=\sum_{i=1}^{m-1}|ii\rangle\), \(W=|v\rangle\langle00|\).
+Set
+\[
+ 4m^2\eta=2I+(m-2)I\otimes|0\rangle\langle0|
+   +(m+2)(|00\rangle\langle00|+|v\rangle\langle v|),\qquad
+ \xi=W+W^\dagger .
+\]
+The complementary SLD observable is \(8m^2\xi/(m+2)^2\) lifted
+with identity on \(C\). For verification, if \(X,Y\) are the blocks
+of \(4m^2\eta\) on positive and zero \(F_0\) indices, respectively, then
+\[
+ XTWT^{-1}+T^{-1}WTY=(m+2)^2 W .
+\]
+Expand using \(XW=m(m+1)W\), \(WY=2(m+1)W\),
+\(\Phi W\Phi=0\),
+\(|v\rangle\langle v|\Phi W=W\otimes(I-|0\rangle\langle0|)_C\)
+and \(W\Phi|00\rangle\langle00|=W\otimes|0\rangle\langle0|_C\).
+Multiplying by \(T\) on both sides proves the off-diagonal SLD
+equation. Tracing out \(C\) gives the receiver equation.
+Hence both informations are equal and positive.
+The spectator marginal of \(\xi\) vanishes. As
+\(\mathcal P_{q_*}\) is obtained by mixing
+\(\mathcal P_{q_*-\varepsilon/2}\) with replacement in proportion
+\(w=(\varepsilon/2)/(1-q_*+\varepsilon/2)\), the same convexity and
+postprocessing argument gives an SLD gap at least \(c\varepsilon\).
+Apply Lemma~\ref{lem:tangent}. The channel lies in the ball since the
+diamond distance between any two channels is at most two.
+\end{proof}
+
+\section{Physical blocklength for qubit depolarization}\label{sec:physical}
+
+\subsection{A comparison using one conditioning system}
+
+On a fixed state of \(RAF\), let \(B_w,E_w\) denote the outputs at
+strength \(s_w=2/3+4w/3\). Put
+\[
+ \beta(w)=I(R;B_w\mid F),\qquad \eta(w)=I(R;E_w\mid F),\qquad
+ e=\eta(0)-\beta(0),\qquad \Delta=\beta(d)-\beta(0).
+\]
+Purify by \(G\), so that \(\eta(w)=a-b_G(s_w)\) by
+Section~\ref{sec:cloner} and \(e\ge0\) by \eqref{eq:e}.
+Both \(b_F,b_G\) are convex in the strength by joint convexity of
+relative entropy, and nondecreasing on positive strengths by degradation.
+Thus \(\eta\) is concave and nonincreasing there.
+
+For \(0<d<\theta\) small, use the asymmetric cloning isometry
+\[
+ |\psi\rangle\longmapsto
+ u|\psi\rangle_B|\Phi\rangle_{B'C}+
+ v|\psi\rangle_{B'}|\Phi\rangle_{BC},\qquad
+ v=\sqrt{1-s_\theta},\qquad
+ u=(\sqrt{1+3s_\theta}-v)/2 .
+\]
+Indeed \(u^2+uv+v^2=1\), and tracing gives strengths \(1-v^2=s_\theta\)
+and \(1-u^2=r_\theta\), where
+\[
+ r_\theta=\tfrac12(1-s_\theta+\sqrt{(1-s_\theta)(1+3s_\theta)}),
+ \qquad L_\theta=\frac{2/3-r_\theta}{4\theta/3}\longrightarrow1 .
+\]
+The environment contains the second clone. By data processing and
+convexity across \(-L_\theta\theta,0,d\),
+\(\eta(\theta)\ge\beta(-L_\theta\theta)
+\ge\beta(0)-L_\theta\theta\Delta/d\).
+Concavity between \(0\) and \(\theta\) now gives
+\begin{equation}\label{eq:asymclone}
+ \beta(d)-\eta(d)\le(1+L_\theta)\Delta-(1-d/\theta)e .
+\end{equation}
+
+Take an arbitrary order of the sites, numbered in that order. Use the
+actual channel at every other site, and set
+\[
+ F_i=E_{<i}B_{>i},\qquad
+ \mathcal J_i=I(R;E_{\le i}B_{>i}),\qquad
+ V_*=\sum_i I(R;B_i\mid B_{\ne i}) .
+\]
+Thus \(\mathcal J_{i-1}-\mathcal J_i=\beta_i(d)-\eta_i(d)\)
+with conditioning system \(F_i\). Suppose throughout the upper estimate
+that \(\mathcal J_0\ge\mathcal J_n\) and \(\mathcal J_0>0\).
+Write \(E_\Sigma,N_\Sigma,\Delta_\Sigma,B_\Sigma\) for the sums of
+\(e,N,\Delta,\beta(0)\) over this order, using \(N\) for \(F_i\)
+alone. We claim
+\begin{align}
+ (1-d/\theta)E_\Sigma&\le(1+L_\theta)\Delta_\Sigma,\notag\\
+ \Delta_\Sigma&\le \tfrac d{27}(56 N_\Sigma+8\sqrt{18E_\Sigma N_\Sigma})
+                     +48d^2 B_\Sigma,\label{eq:physicalsum}\\
+ B_\Sigma&\le\tfrac1{27}(16 N_\Sigma+10\sqrt{18E_\Sigma N_\Sigma}).
+ \notag
+\end{align}
+The first line telescopes \eqref{eq:asymclone}. In
+Lemma~\ref{lem:derivative} the residual \(2dP_0H'\) contributes
+at most \(16d^2\|H'\|_{P_0}^2\le48d^2 b_t\) for \(4d/3\le1/12\).
+Also, keeping the traceless compression when testing \(H_0\) in
+Lemma~\ref{lem:tests} gives
+\[
+ b_t\le2\ip{J}{(P_0-\tfrac23 C_t)J}
+      =\tfrac{16}{27}\|J\|_W^2-\tfrac{10}{27}\ip{J}{SJ}.
+\]
+Use \eqref{eq:scalar} and Cauchy--Schwarz over the integral and sites
+in both estimates.
+
+With \(\theta=\sqrt d\), these inequalities imply
+\(E_\Sigma\le(112/27+o(1))d N_\Sigma\) uniformly, by solving the
+quadratic inequality for \(\sqrt{E_\Sigma/N_\Sigma}\) when
+\(N_\Sigma>0\). When \(N_\Sigma=0\) all four sums vanish.
+In particular
+\[
+ \sum_i\beta_i(d)=B_\Sigma+\Delta_\Sigma\le C N_\Sigma,\qquad
+ \sum_i\eta_i(d)\le B_\Sigma+E_\Sigma\le C N_\Sigma.
+\]
+Writing \(B_{0,i}\) for the cloner receiver at site \(i\), degradation
+and the chain rule give
+\[
+ I(R;B_{0,i} F_i)\le\mathcal J_{i-1}
+ \le\mathcal J_0+\sum_{j<i}\eta_j(d)\le\mathcal J_0+C N_\Sigma .
+\]
+
+Fix \(0<A<(\pi/2)\sqrt{27/1568}\) and set \(\Omega=A/\sqrt d\).
+Choose \(0<\kappa<\pi/2\) with \(14A^2(112/27)<\kappa^2\).
+In Lemma~\ref{lem:frequency}, the only use of \eqref{eq:tail} is
+outside the band. There use the proof of \eqref{eq:entropy}, retaining
+\(I(R;B_{0,i} F_i)\) in place of \(2S(R)\). Summing gives
+\[
+ [\kappa^2-14 A^2(112/27)-o(1)]N_\Sigma
+ \le C_A n(1+\Omega^2)\ee^{-2\pi\Omega}(\mathcal J_0+C N_\Sigma).
+\]
+Along any sequence with \(n\sqrt d\) bounded, absorb the last term.
+Choose \(n\) orders with each site first once. The first \(\beta_i(d)\)
+in each order counts its summand of \(V_*\), and all the other terms
+are nonnegative. We obtain
+\begin{equation}\label{eq:total}
+ V_*\le C_A n^2(1+\Omega^2)\ee^{-2\pi\Omega}\mathcal J_0 .
+\end{equation}
+
+\subsection{Deletion and the product distribution}
+
+We next strengthen \eqref{eq:reverse}. Let \(\nu\) be the product
+law of Pauli words modulo phase with one-letter probabilities
+\((a,b,b,b)=(1-p,p/3,p/3,p/3)\), and let \(\upsilon\) be uniform.
+Write \(\Psi=\D_s^{\otimes n}\), with identities on references
+understood. For arbitrary \(R\),
+\begin{equation}\label{eq:mixreverse}
+ \mathcal J_0\le R_n V_*,\qquad
+ R_n=1+\sum_{j=1}^n\binom nj\frac{(K-1)^j}{j}\le K^n,\qquad
+ K=\frac1{16a}+\frac3{16b}.
+\end{equation}
+
+Take \(X=\rho_{RA^n}\), \(Y=\rho_R\otimes\rho_{A^n}\).
+For each \(t>0\) let \(H\) optimize \(g_t(\Psi X,\Psi Y)\) in
+\eqref{eq:rel} and put
+\[
+ Q(P)=P^\dagger H P,\quad Z=\mathbb E_\nu Q(P),\quad
+ \|T\|_t^2=\|\sqrt X T\|_2^2+t\|T\sqrt Y\|_2^2 .
+\]
+For any output trial \(H_1\), its loss from the optimum equals
+\(\mathbb E_\nu\|Q(P)-P^\dagger H_1P\|_t^2\), by completing the
+square and expanding the two output weights. Let \(V_t\) sum the
+losses on lifting the optimizers after deleting one receiver at a
+time. Then \(\int V_t\,\rd t/t=V_*\) by the chain rule.
+Each conjugated lift is independent of the deleted letter.
+In the orthogonal product expansion \(Q=\sum_S Q_S\) under \(\nu\),
+the component indexed by \(S\) uses mean-zero factors on \(S\)
+and constants elsewhere. Write \(\|Q_S\|_{\nu,t}^2\) for the mean
+squared seminorm, taking the Hilbert quotient if necessary. Then
+\begin{equation}\label{eq:productvar}
+ v_t:=\mathbb E_\nu\|Q(P)-Z\|_t^2
+ \le\sum_{S\ne\emptyset}|S|\,\|Q_S\|_{\nu,t}^2\le V_t ,
+\end{equation}
+since deleting \(i\) costs at least the sum over \(S\ni i\).
+
+The corresponding component of \(\upsilon/\nu\) has squared norm
+\((K-1)^{|S|}\), since each one-letter ratio has mean one and
+second moment \(K\). Weighted Cauchy--Schwarz therefore gives
+\(\|\mathbb E_\upsilon Q(P)-Z\|_t^2\le (R_n-1)V_t\).
+The uniform Pauli average \(\mathbb E_\upsilon Q(P)\) is identity on the
+receivers tensored with a matrix on \(R\), so its objective is at
+most \(g_t(\rho_R,\rho_R)=1/(1+t)\). Its loss equals
+\(v_t+\|\mathbb E_\upsilon Q(P)-Z\|_t^2\). Integration proves
+\eqref{eq:mixreverse}.
+
+\subsection{Pairing Pauli errors for a classical label}
+
+For classical \(R\) we obtain a smaller exponential cost. Put
+\[
+ M_n=\sum_{k+l\le n}
+ \frac{n!}{k!\,l!\,(n-k-l)!}(2b)^{n-k-l}a^{\min(k,l)}b^{\max(k,l)},
+ \qquad r=\frac{a+b}{2b}.
+\]
+We claim
+\begin{equation}\label{eq:paired}
+ \mathcal J_0\le \frac{(1+2/M_n)(2+n\ln r)}{1-\ln2}\,V_* .
+\end{equation}
+Fix a label of positive probability. Now \(X\) is its conditional
+input state, \(Y\) the ensemble average. Form \(Q(P),Z,V_t,v_t\)
+as above on the input space alone, of dimension \(m=2^n\).
+Equation~\eqref{eq:productvar} still holds. The integrals of
+\(g_t(\Psi X,\Psi Y)-1/(1+t)\) and \(V_t\) against \(\rd t/t\)
+give \(\mathcal J_0\) and \(V_*\) after averaging over labels.
+
+For a word \(U\), give each ordered pair \(P,PU\) weight
+\(w_U(P)=\min\{\nu(P),\nu(PU)\}\).
+Its sum over \(P\) equals \(M_j\) when \(U\) has weight \(j\).
+Indeed on its support count the sites where \(P\) is identity or
+agrees with \(U\), respectively \(k,l\). The sum is at least \(M_n\),
+since marginalizing a letter can only increase the overlap.
+Set \(L=Z-\Tr(XZ)I\) and \(D_P=Q(P)-Z\).
+Since \(Q(PU)=U^\dagger Q(P)U\), we have
+\[
+ [L,U]=U D_{PU}-D_P U .
+\]
+Sandwich the commutator by \(\sqrt X,\sqrt Y\), square the
+Hilbert--Schmidt norm, sum with weights \(w_U(P)\) and average over
+uniform \(U\). The left side is at least
+\[
+ M_n\mathbb E_\upsilon\|\sqrt X[L,U]\sqrt Y\|_2^2
+ =\frac{M_n}{m}\big(\|\sqrt X L\|_2^2+\|L\sqrt Y\|_2^2\big).
+\]
+Indeed \(\mathbb E_\upsilon U T U^\dagger=(\Tr T)I/m\), and the cross
+term vanishes by \(\Tr(XL)=0\). On the right bound the squared
+difference by twice the sum of squares. Use \(\nu(PU)\) in the
+first square and reindex by \(PU\), and use \(\nu(P)\) in the second.
+The same averaging bounds the result by
+\[
+ \frac2m\mathbb E_\nu\big(\|\sqrt X D_P\|_2^2+\|D_P\sqrt Y\|_2^2\big).
+\]
+Hence \(\|L\|_t^2\le 2\max(t,1/t)v_t/M_n\).
+The trial \(\Tr(XZ)I\) has objective at most \(1/(1+t)\) and
+loss \(v_t+\|L\|_t^2\). Consequently
+\[
+ (1+2/M_n)V_t
+ \ge\min(t,1/t)\left[g_t(\Psi X,\Psi Y)-\frac1{1+t}\right].
+\]
+
+In the output eigenbases of \eqref{eq:rel} the bracket is the loss
+of \(I/(1+t)\), namely the sum with weights \(|c|^2\) of
+\(t^2(\lambda-\mu)^2/[(1+t)^2(\lambda+t\mu)]\).
+Use \(\lambda+t\mu\le\max(1,t)(\lambda+\mu)\) and
+\[
+ \int_0^1\frac{t^2\,\rd t}{(1+t)^2}
+ +\int_1^\infty\frac{\rd t}{t(1+t)^2}=1-\ln2 .
+\]
+Both spectra lie in \([(2b)^n,(a+b)^n]\), by expanding the product
+of \((a-b)\operatorname{id}+2bI\Tr(\cdot)\) and bounding each input
+marginal by identity. For \(x=\lambda/\mu\ne1\),
+\[
+ \frac{(x\ln x-x+1)(x+1)}{(x-1)^2}\le 2+\max(0,\ln x)\le2+n\ln r .
+\]
+For \(x<1\) use \(\ln x\le x-1\). For \(x>1\) bound the first
+factor in the numerator by \((x-1)\ln x\) and use the same inequality.
+Thus the weighted sum of \((\lambda-\mu)^2/(\lambda+\mu)\) is at
+least \(D_{\rm rel}(\Psi X\Vert\Psi Y)/(2+n\ln r)\), since the
+linear terms cancel. Integration and averaging prove \eqref{eq:paired}.
+
+\begin{proof}[Proof of \eqref{eq:length}]
+Set \(\alpha=2\sqrt{ab}+2b\). The terms \(k=l\) in \(M_n\) sum to
+\(\alpha^n\) times the return probability of a walk with probabilities
+\(\sqrt{ab}/\alpha\) for each of the steps \(\pm1\) and \(2b/\alpha\)
+for zero. For even \(n\), this probability is the sum of squares of
+the half-walk probabilities, at least \(1/(n+1)\) by Cauchy--Schwarz.
+For odd \(n\) append a zero step. Hence
+\(M_n\ge2b\alpha^{n-1}/(n+1)\).
+
+On any sequence of receiver advantages with \(n\sqrt d\) bounded,
+combine \eqref{eq:total} with \eqref{eq:mixreverse} or,
+for classical labels, \eqref{eq:paired}. Cancel \(\mathcal J_0\),
+take logarithms and multiply by \(\sqrt d\). Polynomial factors in
+\(n,\Omega\) contribute \(o(1)\). Since \(K\to7/3\) and
+\(1/\alpha\to3/2\), we obtain
+\[
+ \liminf_{d\downarrow0}\sqrt d\,n_{\rm mix}(\D_s)
+ \ge\frac{2\pi A}{\ln(7/3)},\qquad
+ \liminf_{d\downarrow0}\sqrt d\,n_{\rm priv}(\D_s)
+ \ge\frac{2\pi A}{\ln(3/2)} .
+\]
+Let \(A\) approach \((\pi/2)\sqrt{27/1568}\) from below. The two
+resulting constants exceed \(1.5285\) and \(3.194\), respectively,
+using \(\pi>3.14159\), \(\ln(7/3)<0.8473\) and \(\ln(3/2)<0.40547\).
+The logarithmic comparisons follow by exponentiating with the
+degree-23 Taylor sum.
+\end{proof}
+
+\subsection{A sharper finite estimate by a rational test}
+
+\begin{corollary}\label{cor:sharp}
+At \(p=0.24999\), \(\ssq<2.01\times10^{-168}\) qubits per use and
+\[
+ n(\D_s)\ge n_{\rm priv}(\D_s)>826,\qquad n_{\rm mix}(\D_s)>418 .
+\]
+Transmitting one qubit with entanglement fidelity
+at least \(0.99\) requires more than \(4.47\times10^{167}\) uses
+in the parallel model, even with symmetric side channels.
+\end{corollary}
+
+\begin{proof}
+Use the dual test of Lemma~\ref{lem:frequency} with \(\Omega=61\),
+\(g=109/100-z^2\) and
+\[
+ \phi(z)=\frac{2zg^7+z^3g^5/250+z^5g^3/62500}{g^8+20^{-8}}
+                  +\frac{108z}{256+z^2}.
+\]
+There are no poles for \(|\Im z|\le1/244\). At a zero of the first
+denominator, \(|z|^2\le1.14\) and \(|\Im g|\ge\sin(\pi/8)/20>3/160\),
+whereas \(2|\Re z\Im z|<1/100\) in that part of the strip.
+By partial fractions the inverse Fourier kernels of the shifted
+multiplier and its square are integrable, also after multiplication
+by \(\ee^{u/2}\). Indeed the poles of the shifted symbol in the
+upper frequency half-plane have imaginary part strictly above \(1/2\).
+
+Put \(x=\omega/61,\ m=\phi(x-\im/244),\ b=\Im m,\ q=|m|^2\).
+Keeping the exact shifted values for \(Z=\im TJ/(7\Omega)\) gives
+\[
+ 14\Omega^2 e\ge \int_{\R}(-244b-q)B\,\rd\omega
+          -\frac27\int_{\R}\ip{TJ}{S\,TJ}\,\rd u .
+\]
+The last integral is bounded above by
+\(2\int b^2B+\sqrt{18e\int q^2B}\), since
+\(q-\Re(m^2)=2b^2\) in each of the two support contractions and
+\eqref{eq:scalar} controls the remaining term by Cauchy--Schwarz.
+Use \(\sqrt{18eX}\le5400e+18X/21600\). Then
+\[
+ \Lambda_{61}e\ge\int_{\R} f(x)B(\omega)\,\rd\omega,\qquad
+ \Lambda_{61}=14\Omega^2+10800/7,\qquad f=-244b-q-4b^2/7-q^2/4200 .
+\]
+We use the following rational inequality with \(r=(x^2-1)_+\).
+\begin{equation}\label{eq:rat}
+ f(x)\ge9/4-20000r-250000000000r^5 .
+\end{equation}
+Here are finite coefficient tests for \eqref{eq:rat}. Write
+\(D(z)=(g^8+20^{-8})(256+z^2)\),
+\(P=D(x-\im/244)D(x+\im/244)>0\).
+Form the polynomial \((f-9/4)P^2\) in \(y=x^2\), of degree at most
+36. On \(y\ge1\) add \([20000(y-1)+250000000000(y-1)^5]P^2\).
+For each resulting polynomial \(A(y)=\sum a_jy^j\) of degree \(k\),
+all coefficients of
+\((1+t)^k A((l+ht)/(1+t))\) are strictly positive on taking
+\((l,h)\) to be consecutive endpoints in
+\[
+ 0,\quad 1,\quad 33/32,\quad 17/16,\quad 9/8,\quad 5/4.
+\]
+For the final ray use \(A(5/4+t)\). To reproduce the integer sign
+tests, clear common denominators and set
+\(b_j=\sum_{i=j}^k\binom ij a_i l^{i-j}\).
+For each \(0\le s\le k\), test
+\(\sum_{j=0}^s\binom{k-j}{s-j}b_j(h-l)^j>0\), or \(b_s>0\)
+on the ray. There are 37 positive coefficients on the first interval
+and 42 on each remaining piece.
+
+We refine the entropy bound for \(|\omega|\ge61\). The sum of the
+two squared numerators in the proof of \eqref{eq:entropy} is at most
+\[
+ (1+9\omega^2/2)[\lambda\ln(\lambda/\mu)-\lambda+\mu] .
+\]
+For \(\lambda=0\) use the limit. Otherwise divide by \(\lambda\)
+and set \(x=\ln(\lambda/\mu),\ z=\ee^{-x/2}\).
+The sum becomes \((1-z)^2+2(1+z)(1-\cos(\omega x))\).
+We have \(x-1+\ee^{-x}\ge(1-z)^2\).
+For \(|x|\le1/16\) it is also at least \(47x^2/96\) by Taylor's
+theorem, and \(z\le32/31\). Use \(2(1-\cos y)\le y^2\) and
+\((1+32/31)96/47<9/2\).
+Otherwise \(z\le32/33\) or \(z\ge33/32\), so
+\((1+z)/(1-z)^2\le2145\) and \(4\cdot2145<9\cdot61^2/2\).
+Summing with the squared overlaps gives the relative entropy
+\(I(R;BF)\) at the cloner, with the factor \(1+9\omega^2/2\).
+
+Use the projection bound \(9/2\) in both Fourier estimates.
+For \(|\omega|\ge61\), \(B\) is at most
+\(18\pi\ee^{-2\pi|\omega|}/(1-\ee^{-2\pi})^2\) and separately
+at most this expression times \((1+9\omega^2/2)I(R;BF)/2\).
+Set
+\begin{align*}
+ T_0&=18\ee^{-122\pi}/(1-\ee^{-2\pi})^2,\qquad
+ m_j=\sum_{k=0}^j\binom jk2^{j-k}(j+k)!/383^{j+k},\\
+ U_{61}&=20000m_1+250000000000m_5,\\
+ W_{61}&=U_{61}+\tfrac92\Omega^2(U_{61}+20000m_2+250000000000m_6).
+\end{align*}
+Substitution of \(w=2\pi(|\omega|-61)\) gives
+\(r=2w/(122\pi)+w^2/(122\pi)^2\). Since \(122\pi>383\),
+the moments against \(\ee^{-w}\rd w\) are bounded by \(m_j\).
+Consequently
+\[
+ \Lambda_{61}e\ge(9/4)N-T_0 U_{61},\qquad
+ \Lambda_{61}e\ge(9/4)N-T_0 W_{61} I(R;BF)/2.
+\]
+
+Take \(a=2085/10^8>a_d\), so \(D=9/4-2a\Lambda_{61}>0.01334\).
+On the positive branch of Corollary~\ref{cor:finite} the first
+inequality gives \(\Delta-e/2\le T_0U_{61}/(2\Lambda_{61})\).
+Using both references in \eqref{eq:two} yields
+\[
+ \ssq\le \frac{T_0 U_{61}}{2\Lambda_{61}\ln 2}<2.01\times10^{-168}.
+\]
+The one-qubit assertion follows from \eqref{eq:belltest}.
+
+For the unassisted lengths assume again
+\(\mathcal J_0\ge\mathcal J_n\) and \(\mathcal J_0>0\).
+In \eqref{eq:physicalsum} take \(\theta=1/250,\ k=4187/10^8\)
+and \(z=11/400\), and put
+\[
+ B_*=\frac{16+10z}{27},\qquad
+ a_*=\frac{d(56+8z)}{27}+48d^2 B_* .
+\]
+By squaring in the expression for \(r_\theta\) we have
+\(L_\theta\le 1+1.35\theta\). Also
+\[
+ 18k<z^2,\qquad
+ (2+1.35\theta)a_*<(1-d/\theta)k,\qquad
+ \max(B_*+a_*,B_*+k)<C:=0.604 .
+\]
+If \(E_\Sigma>k N_\Sigma\), substitution of
+\(N_\Sigma\le E_\Sigma/k\) into \eqref{eq:physicalsum} gives
+\((1-d/\theta)E_\Sigma\le(2+1.35\theta)a_* E_\Sigma/k\),
+a contradiction. Thus \(E_\Sigma\le k N_\Sigma\), giving
+\(B_\Sigma\le B_* N_\Sigma\) and \(\Delta_\Sigma\le a_* N_\Sigma\).
+As before both sums of actual conditional informations are at most
+\(C N_\Sigma\). Put
+\[
+ D_*=9/4-k\Lambda_{61}=\frac{1478677}{350000000}>0.0042,\qquad
+ T_0 W_{61}/2<u_*=1.23\times10^{-159}.
+\]
+Sum the second Fourier estimate in one order, with each cloner
+information bounded by \(\mathcal J_0+C N_\Sigma\). This gives
+\(D_* N_\Sigma\le n u_*(\mathcal J_0+C N_\Sigma)\).
+Putting each site first once gives, whenever the denominator is positive,
+\[
+ V_*/\mathcal J_0\le v_n:=\frac{C n^2 u_*}{D_*-n C u_*}.
+\]
+
+Returning to the Pauli law, take \(a=75001/10^5,\ b=8333/10^5\)
+and \(r=(a+b)/(2b)\). Rational arithmetic gives
+\[
+ v_{418}R_{418}<0.854,\qquad
+ v_{826}(1+2/M_{826})\,\frac{2+1.61\cdot826}{0.3068}<0.936 .
+\]
+For the first substitute \(K\) in \eqref{eq:mixreverse}. For the
+second, let \(c_j\) be the coefficient of \(z^j\) in
+\((75001+16666z+8333z^2)^n\). Grouping the two orientations of
+each pair gives
+\(10^{5n}M_n=c_n+2\sum_{j>n}c_j\), since the larger powers correspond
+to more agreements with \(U\) than identities at full weight.
+For the transcendental bounds use \(\pi>3.14159\), \(\ln2>2/3\)
+and \(\sqrt d<1/316\). Bound \(\exp(2\pi)\) below by the degree-23
+Taylor sum at \(3.14159/4\) raised to the eighth power.
+The same Taylor sum at \(0.6932\) and \(1.61\) gives
+\(\ln2<0.6932\) and \(\ln r<1.61\), respectively.
+
+The first comparison contradicts \eqref{eq:mixreverse}, and the
+second contradicts \eqref{eq:paired} for a classical label.
+Appending independent inputs preserves both endpoint informations,
+so each exclusion holds at all shorter lengths as well. This
+also excludes a tie with positive receiver information.
+\end{proof}
+
+\section{Discussion}
+
+The rate and the size of a positive witness measure different costs.
+The side output dimension need grow only as an inverse square root,
+even for the stated order of the logarithm of the rate.
+Without assistance, the power bound limits the first possible
+advantage even for private classical communication. It does not constrain
+the length of a quadratic transition certificate such as the one in
+\cite{Goel}, whose conversion to a code can increase the length.
+Our results leave open whether the unassisted qubit depolarizing
+capacity remains positive as \(p\uparrow1/4\) and whether the limit
+in \eqref{eq:bracket} exists. For generalized amplitude damping,
+Yu \cite[Theorem~1 and Proposition~1]{YuGADC} established unassisted
+positivity throughout \(0\le\gamma<1/2\). The full-rank hypothesis
+also matters to our method. Both the triangle dilation and the comparison
+with replacement lose uniform conditioning when the Choi matrix
+approaches singularity.
+
+\begin{thebibliography}{99}
+\bibitem{Aha}
+M.~Aharodni, The exact three-use quadratic threshold for the qubit
+depolarizing channel,
+\href{https://github.com/qqhgdkktu/depolarizing-threshold/blob/main/paper/unrestricted.tex}{technical note}
+(14 December 2026).
+\bibitem{Bha}
+S.~Bhalerao, L.~Lami, F.~Leditzky, D.~Leung, F.~A.~Mele, G.~Smith
+and M.~Tomamichel, Single-letter quantum capacity of low-noise
+channels, \arx{2612.22841v1} (2026).
+\bibitem{Chen}
+J.~Chen, Z.~Ji, D.~Kribs, N.~L\"utkenhaus and B.~Zeng,
+Symmetric extension of two-qubit states, \emph{Phys. Rev. A}
+\textbf{90} (2014), 032318, \arx{1310.3530}.
+\bibitem{Dev}
+I.~Devetak, The private classical capacity and quantum capacity of a quantum
+channel, \emph{IEEE Trans. Inf. Theory} \textbf{51} (2005), 44--55,
+\arx{quant-ph/0304127}.
+\bibitem{Goel}
+D.~Goel, A universal quadratic criterion and three-use witness prove
+positive depolarizing capacity and dimension-free distillation,
+\href{https://hexagonmath.org/2612.01781v1}{Hexagon 2612.01781v1} (2026).
+\bibitem{Iyer}
+S.~Iyer, S.~Ghosal, R.~G.~Ahmed, A.~Meiburg and G.~Smith,
+Symmetric-side channels, Fisher informations and dimensionality,
+\arx{2612.21041} (2026), v1.
+\bibitem{Mpriv}
+G.~Mergen, \href{https://www.gokhanmergen.com/agentic-information-theory/papers/qubit-private-quantum-gap.html}{Universal privacy--coherence ceilings and shared-bias private thresholds for qubit channels}, draft dated 12 December 2026.
+\bibitem{Mact}
+G.~Mergen, \href{https://www.gokhanmergen.com/agentic-information-theory/papers/superactivation-qubit-channels.html}{Universal qubit superactivation partner, filtered Pauli reduction, and complete channel orders for qubit channels}, draft dated 15 December 2026.
+\bibitem{Mside}
+G.~Mergen, \href{https://www.gokhanmergen.com/agentic-information-theory/papers/depolarizing-side-channel-positivity.html}{Less-noisy thresholds, constant-dimension symmetric-side-channel positivity, observable shadowing, and finite-blocklength barriers for the qubit depolarizing channel}, draft dated 16 December 2026.
+\bibitem{MF}
+H.~Mao and K.~Fang, The quantum capacity of depolarizing channels:
+an exact solution in the low-noise regime, \arx{2612.20522v1} (2026).
+\bibitem{SSW}
+G.~Smith, J.~A.~Smolin and A.~Winter,
+The quantum capacity with symmetric side channels,
+\emph{IEEE Trans. Inf. Theory} \textbf{54} (2008), 4208--4217,
+\arx{quant-ph/0607039}.
+\bibitem{Yu}
+Y.~Yu, Symmetric-side-channel-assisted quantum capacity vanishes exactly
+for antidegradable qubit-to-qubit channels,
+\href{https://doi.org/10.5281/zenodo.24764549}{Zenodo 24764549} (preprint,
+v2, 2 December 2026).
+\bibitem{YuDepol}
+Y.~Yu, The qubit depolarizing channel has positive quantum capacity
+whenever its Bloch contraction exceeds \(1/\sqrt{2}\),
+\href{https://doi.org/10.5281/zenodo.25136214}{Zenodo 25136214} (preprint,
+12 December 2026).
+\bibitem{YuGADC}
+Y.~Yu, The generalized amplitude-damping channel has positive quantum
+capacity if and only if the damping is below one half,
+\href{https://doi.org/10.5281/zenodo.25136807}{Zenodo 25136807} (preprint,
+12 December 2026).
+\end{thebibliography}
+\end{document}
